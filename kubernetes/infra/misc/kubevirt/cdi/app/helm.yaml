@@ -18,7 +18,7 @@ spec:
         image:
           registry: quay.io
           repository: kubevirt/cdi-operator
-          tag: "v1.66.1"
+          tag: "v1.67.0"
 
         resources:
           requests:
