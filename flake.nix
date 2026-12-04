@@ -94,6 +94,12 @@
         "bacon@jupiter" = helper.makeHome {
           hostname = "jupiter";
           username = "bacon";
+	};
+
+	"bkfreier" = helper.makeHome {
+	  hostname = "deimos.it.mtu.edu";
+	  username = "bkfreier";
+	  desktop = true;
         };
       };
 
