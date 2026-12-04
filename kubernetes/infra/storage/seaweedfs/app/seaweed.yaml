@@ -48,6 +48,25 @@ spec:
     storageClassName: longhorn
     storageLabels:
       backup.kyverno.io/exclude: "true"
+    ingress:
+      enabled: true
+      className: traefik
+      host: volume.seaweed.saturn.ci
+      annotations:
+        traefik.ingress.kubernetes.io/router.tls: "true"
+        gethomepage.dev/enabled: "true"
+        gethomepage.dev/name: SeaweedFS Volume
+        gethomepage.dev/group: Infrastructure
+        gethomepage.dev/icon: seaweedfs
+        traefik.ingress.kubernetes.io/router.middlewares: 'traefik-forwardauth-authelia@kubernetescrd'
+        external-dns.kubernetes.io/enabled: "true"
+        external-dns.kubernetes.io/hostname: volume.seaweed.saturn.ci
+        external-dns.kubernetes.io/target: direct.saturn.ci
+        external-dns.kubernetes.io/cloudflare-proxied: "false"
+      tls:
+        - hosts:
+            - volume.seaweed.saturn.ci
+          secretName: volume.seaweed.saturn.ci
   filer:
     replicas: 2
     s3:

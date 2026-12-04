@@ -1,7 +1,7 @@
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: seaweedfs
+  name: seaweed.saturn.ci
   namespace: seaweedfs
 spec:
   secretName: seaweed.saturn.ci
@@ -14,7 +14,7 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: seaweedfs-filer
+  name: filer.seaweed.saturn.ci
   namespace: seaweedfs
 spec:
   secretName: filer.seaweed.saturn.ci
@@ -27,7 +27,7 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: seaweedfs-s3
+  name: s3.seaweed.saturn.ci
   namespace: seaweedfs
 spec:
   secretName: s3.seaweed.saturn.ci
@@ -36,3 +36,16 @@ spec:
     kind: ClusterIssuer
   dnsNames:
     - s3.seaweed.saturn.ci
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: volume.seaweed.saturn.ci
+  namespace: seaweedfs
+spec:
+  secretName: volume.seaweed.saturn.ci
+  issuerRef:
+    name: letsencrypt
+    kind: ClusterIssuer
+  dnsNames:
+    - volume.seaweed.saturn.ci
