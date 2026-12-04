@@ -16,8 +16,11 @@ spec:
       releaseName: external-dns
       valuesObject:
         sources:
+          - crd
+          - pod
           - service
           - ingress
+          - traefik-proxy
 
         policy: sync
 
