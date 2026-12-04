@@ -73,7 +73,19 @@
 		marksman.enable = true;
 		matlab_ls.enable = true;
 		nginx_language_server.enable = true;
-		nil_ls.enable = true;
+		nixd = {
+			enable = true;
+			config = {
+				formatting.command = [ "nixfmt" ];
+			};
+		};
+		nil_ls = {
+			enable = true;
+			config = {
+				nil.formatting.command = [ "nixfmt" ];
+				nix.flake.autoEvalInputs = true;
+			};
+		};
 		nushell.enable = true;
 		openscad_lsp.enable = true;
 		phpantom.enable = true;

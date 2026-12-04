@@ -1,0 +1,51 @@
+name: Check Nix Formatting
+
+on:
+  pull_request:
+    paths:
+      - nixos/**
+      - home/**
+      - lib/**
+  push:
+    paths:
+      - nixos/**
+      - home/**
+      - lib/**
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  nixfmt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Nix # TODO: Switch to ghcr.io/joschi/forgejo-nix after switching to Forgejo.
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Run nix fmt
+        id: fmt
+        run: |
+          if ! output=$(nix fmt 2>&1); then
+            echo "::error title=nix fmt error::${output//$'\n'/%0A}"
+            exit 1
+          fi
+        
+      - name: Annotate PR with formatting diff
+        if: github.event_name == 'pull_request'
+        uses: reviewdog/action-suggester@v1
+        with:
+          tool_name: nix-fmt
+          level: error
+          reporter: github-pr-review
+          fail_on_error: true
+
+      - name: Fail on push if unformatted
+        if: github.event_name != 'pull_request'
+        run: |
+          if ! git diff --quiet; then
+            git diff
+            exit 1
+          fi
