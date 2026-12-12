@@ -232,6 +232,7 @@ spec:
 
                   # home
                   - "isley.saturn.ci"
+                  - "tandoor.saturn.ci"
 
                   # external services
                   - "nas.saturn.ci"

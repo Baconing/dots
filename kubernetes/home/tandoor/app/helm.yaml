@@ -82,7 +82,7 @@ spec:
             memory: 256Mi
           limits:
             cpu: 500m
-            memory: 512Mi
+            memory: 1Gi
 
         persistence:
           staticfiles:
@@ -103,7 +103,7 @@ spec:
           annotations:
             kubernetes.io/ingress.class: traefik
             gethomepage.dev/enabled: "true"
-            gethomepage.dev/name: Tandoor
+            gethomepage.dev/name: Tandoor Recipes
             gethomepage.dev/group: Home
             gethomepage.dev/icon: tandoor
             traefik.ingress.kubernetes.io/router.tls: "true"
