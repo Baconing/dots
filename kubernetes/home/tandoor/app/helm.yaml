@@ -10,7 +10,7 @@ spec:
 
   source:
     chart: tandoor
-    repoURL: oci://baconing/charts/tandoor
+    repoURL: oci://ghcr.io/baconing/charts/tandoor
     targetRevision: 1.1.0
     helm:
       releaseName: tandoor
