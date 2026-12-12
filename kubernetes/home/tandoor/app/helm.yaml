@@ -39,8 +39,8 @@ spec:
 
             providers:
               - providerId: authentik
-                providerName: Authentik
-                clientid: "tandoor"
+                name: Authentik
+                clientId: "tandoor"
                 clientSecret:
                   existingSecret: tandoor
                   secretKey: oidc.client_secret
