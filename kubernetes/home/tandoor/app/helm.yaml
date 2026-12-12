@@ -1,0 +1,131 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tandoor-helm
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+
+  source:
+    chart: tandoor
+    repoURL: oci://baconing/charts/tandoor
+    targetRevision: 1.1.0
+    helm:
+      releaseName: tandoor
+      valuesObject:
+        image:
+          repository: vabene1111/recipes
+          tag: 2.7.9
+
+        config:
+          secretKey:
+            existingSecret: tandoor
+            secretKey: secretKey
+
+          allowedHosts: tandoor.saturn.ci
+
+          csrfTrustedOrigins: https://tandoor.saturn.ci
+
+          enableMetrics: true
+
+          social:
+            defaultAccess: false
+            defaultGroup: guest
+
+            onlySocialAccounts: true
+            emailAuthenticationAutoConnect: true
+
+            providers:
+              - providerId: authentik
+                providerName: Authentik
+                clientid: "tandoor"
+                clientSecret:
+                  existingSecret: tandoor
+                  secretKey: oidc.client_secret
+                serverUrl: https://sso.saturn.ci/.well-known/openid-configuration
+
+          fractionPrefDefault: true
+
+          # TODO
+          # email:
+          #   host: ""
+          #   port: 25
+          #   user: ""
+          #   password: ""
+          #   useTls: false
+          #   useSsl: false
+          #   defaultFrom: "webmaster@localhost"
+          #   accountEmailSubjectPrefix: "[Tandoor Recipes]"
+          #   existingSecret: ""
+          #   passwordKey: "email-password"
+
+        postgresql:
+          host: postgres-rw.database.svc.cluster.local
+          port: 5432
+          database: tandoor
+          username: tandoor
+          existingSecret: tandoor-database
+          passwordKey: password
+
+        autoscaling:
+          enabled: false # TODO
+          minReplicas: 1
+          maxReplicas: 3
+          targetCPUUtilizationPercentage: 80
+          targetMemoryUtilizationPercentage: 80
+
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+
+        persistence:
+          staticfiles:
+            enabled: true
+            size: 1Gi
+            storageClass: longhorn
+            annotations:
+              recurring-job.longhorn.io/source: enabled
+              recurring-job-group.longhorn.io/backup: enabled
+          mediafiles:
+            enabled: true
+            size: 8Gi
+            storageClass: longhorn
+        
+        ingress:
+          enabled: true
+          className: traefik
+          annotations:
+            kubernetes.io/ingress.class: traefik
+            gethomepage.dev/enabled: "true"
+            gethomepage.dev/name: Tandoor
+            gethomepage.dev/group: Home
+            gethomepage.dev/icon: tandoor
+            traefik.ingress.kubernetes.io/router.tls: "true"
+            external-dns.kubernetes.io/enabled: "true"
+            external-dns.kubernetes.io/hostname: tandoor.saturn.ci
+            external-dns.kubernetes.io/target: direct.saturn.ci
+          hosts:
+            - host: tandoor.saturn.ci
+              paths:
+                - path: /
+                  pathType: Prefix
+          tls:
+            - hosts: [tandoor.saturn.ci]
+
+  destination:
+    name: in-cluster
+    namespace: tandoor
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - FailOnSharedResource=true
+    automated:
+      prune: true
+      selfHeal: true
