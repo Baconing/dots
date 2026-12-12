@@ -42,7 +42,7 @@ spec:
                 name: Authentik
                 clientId: "tandoor"
                 clientSecret:
-                  existingSecret: tandoor
+                  existingSecret: oidc
                   secretKey: oidc.client_secret
                 serverUrl: https://sso.saturn.ci/.well-known/openid-configuration
 
@@ -66,7 +66,7 @@ spec:
           port: 5432
           database: tandoor
           username: tandoor
-          existingSecret: tandoor-database
+          existingSecret: database
           passwordKey: password
 
         autoscaling:
