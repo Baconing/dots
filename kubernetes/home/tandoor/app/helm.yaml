@@ -35,6 +35,7 @@ spec:
             defaultGroup: guest
 
             onlySocialAccounts: true
+            emailAuthentication: false
             emailAuthenticationAutoConnect: true
 
             providers:
@@ -60,6 +61,12 @@ spec:
           #   accountEmailSubjectPrefix: "[Tandoor Recipes]"
           #   existingSecret: ""
           #   passwordKey: "email-password"
+
+        env:
+          - name: ACCOUNT_EMAIL_VERIFICATION
+            value: "none"
+          - name: SOCIALACCOUNT_EMAIL_VERIFICATION
+            value: "none"
 
         postgresql:
           host: postgres-rw.database.svc.cluster.local
