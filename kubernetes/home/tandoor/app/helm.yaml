@@ -39,8 +39,8 @@ spec:
             emailAuthenticationAutoConnect: true
 
             providers:
-              - providerId: authentik
-                name: Authentik
+              - providerId: authelia
+                name: Authelia
                 clientId: "tandoor"
                 clientSecret:
                   existingSecret: oidc
