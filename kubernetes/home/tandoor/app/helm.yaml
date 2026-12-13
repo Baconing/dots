@@ -28,6 +28,7 @@ spec:
 
           csrfTrustedOrigins: https://tandoor.saturn.ci
 
+          enableSignup: true
           enableMetrics: true
 
           social:
