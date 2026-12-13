@@ -4,5 +4,4 @@ resources:
   - database.secret.yaml
   - helm.yaml
   - oidc.secret.yaml
-  - postgres-init.job.yaml
   - secret.yaml
