@@ -96,6 +96,12 @@ spec:
             enabled: true
             size: 8Gi
             storageClass: longhorn
+
+        probes:
+          liveness:
+            enabled: false
+          readiness:
+            enabled: false
         
         ingress:
           enabled: true
