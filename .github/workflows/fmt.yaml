@@ -28,7 +28,7 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
-          nix fmt 2>&1 | sed -r 's/\x1B\[[0-9;]*[mK]//g' | tee nix-fmt.log
+          nix fmt 2>&1 | sed -r 's/\x1B\[[0-9;]*[mK]//g' | tee "$RUNNER_TEMP/nix-fmt.log"
 
       - name: Suggest formatting changes on PR
         if: github.event_name == 'pull_request' && !cancelled()
@@ -45,17 +45,19 @@ jobs:
         env:
           REVIEWDOG_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          reviewdog \
-            -name="treefmt-linters" \
-            -reporter="github-pr-review" \
-            -filter-mode="diff_context" \
-            -fail-level="error" \
-            -efm='%f:%l:%c: %m' \
-            -efm='%P%f' \
-            -efm='%*\s%l:%c%*\s%t%*[^ ]%*\s%m' \
-            -efm='%-Q' \
-            -efm='%-G%.%#' \
-            < nix-fmt.log
+          if [ -s "$RUNNER_TEMP/nix-fmt.log" ]; then
+            reviewdog \
+              -name="treefmt-linters" \
+              -reporter="github-pr-review" \
+              -filter-mode="diff_context" \
+              -fail-level="error" \
+              -efm='%f:%l:%c: %m' \
+              -efm='%P%f' \
+              -efm='%*\s%l:%c%*\s%t%*[^ ]%*\s%m' \
+              -efm='%-Q' \
+              -efm='%-G%.%#' \
+              < "$RUNNER_TEMP/nix-fmt.log"
+          fi
 
       - name: Fail if formatting or linting failed
         run: |
