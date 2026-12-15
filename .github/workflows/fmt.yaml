@@ -1,0 +1,63 @@
+name: Check Formatting
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Nix # TODO: Switch to ghcr.io/joschi/forgejo-nix after switching to Forgejo.
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Setup reviewdog
+        if: github.event_name == 'pull_request'
+        uses: reviewdog/action-setup@v1
+
+      - name: Run nix fmt
+        id: fmt
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          nix fmt 2>&1 | sed -r 's/\x1B\[[0-9;]*[mK]//g' | tee nix-fmt.log
+
+      - name: Suggest formatting changes on PR
+        if: github.event_name == 'pull_request' && !cancelled()
+        uses: reviewdog/action-suggester@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          tool_name: treefmt-formatters
+          reporter: github-pr-review
+          filter_mode: diff_context
+          fail_level: error
+
+      - name: Report linter diagnostics on PR
+        if: github.event_name == 'pull_request' && steps.fmt.outcome != 'success'
+        env:
+          REVIEWDOG_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          reviewdog \
+            -name="treefmt-linters" \
+            -reporter="github-pr-review" \
+            -filter-mode="diff_context" \
+            -fail-level="error" \
+            -efm='%f:%l:%c: %m' \
+            -efm='%P%f' \
+            -efm='%*\s%l:%c%*\s%t%*[^ ]%*\s%m' \
+            -efm='%-Q' \
+            -efm='%-G%.%#' \
+            < nix-fmt.log
+
+      - name: Fail if formatting or linting failed
+        run: |
+          if [ "${{ steps.fmt.outcome }}" != "success" ] || ! git diff --quiet; then
+            git diff
+            exit 1
+          fi

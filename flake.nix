@@ -18,11 +18,21 @@
     nixvim.url = "github:nix-community/nixvim/nixos-26.05";
     nixvim.inputs.nixpkgs.follows = "nixpkgs";
 
+    treefmt-nix.url = "github:numtide/treefmt-nix";
+    treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
+
     colmena.url = "github:zhaofengli/colmena";
   };
 
-  outputs = 
-    { self, nixpkgs, disko, colmena, ... }@inputs:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      disko,
+      colmena,
+      treefmt-nix,
+      ...
+    }@inputs:
     let
       inherit (self) outputs;
       system = "x86_64-linux";
@@ -31,13 +41,15 @@
       # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
       stateVersion = "26.05";
       helper = import ./lib { inherit inputs outputs stateVersion; };
+
+      treefmtEval = (treefmt-nix.lib.evalModule pkgs) ./treefmt;
     in
     {
       homeConfigurations = {
         "bacon@tethys" = helper.makeHome {
           hostname = "tethys";
           username = "bacon";
-	        desktop = true;
+          desktop = true;
         };
 
         "bacon@tarvos" = helper.makeHome {
@@ -94,80 +106,80 @@
         "bacon@jupiter" = helper.makeHome {
           hostname = "jupiter";
           username = "bacon";
-	};
+        };
 
-	"bkfreier" = helper.makeHome {
-	  hostname = "deimos.it.mtu.edu";
-	  username = "bkfreier";
-	  desktop = true;
+        "bkfreier" = helper.makeHome {
+          hostname = "deimos.it.mtu.edu";
+          username = "bkfreier";
+          desktop = true;
         };
       };
 
       nixosConfigurations = {
-	      tethys = helper.makeNixOS {
-	        hostname = "tethys";
-	        desktop = true;
+        tethys = helper.makeNixOS {
+          hostname = "tethys";
+          desktop = true;
         };
 
         tarvos = helper.makeNixOS {
-            hostname = "tarvos";
-            desktop = true;
+          hostname = "tarvos";
+          desktop = true;
         };
 
         skoll = helper.makeNixOS {
-            hostname = "skoll";
-            clustered = true;
-            clusterRole = "primary";
-            clusterIP = "10.10.3.1";
+          hostname = "skoll";
+          clustered = true;
+          clusterRole = "primary";
+          clusterIP = "10.10.3.1";
         };
 
         aitne = helper.makeNixOS {
-            hostname = "aitne";
-            clustered = true;
-            clusterRole = "node";
+          hostname = "aitne";
+          clustered = true;
+          clusterRole = "node";
         };
 
         callisto = helper.makeNixOS {
-            hostname = "callisto";
-            clustered = true;
-            clusterTemplate = "m73";
-            clusterRole = "control";
-            clusterIP = "10.10.5.1";
+          hostname = "callisto";
+          clustered = true;
+          clusterTemplate = "m73";
+          clusterRole = "control";
+          clusterIP = "10.10.5.1";
         };
         mneme = helper.makeNixOS {
-            hostname = "mneme";
-            clustered = true;
-            clusterTemplate = "m73";
-            clusterRole = "control";
-            clusterIP = "10.10.5.2";
+          hostname = "mneme";
+          clustered = true;
+          clusterTemplate = "m73";
+          clusterRole = "control";
+          clusterIP = "10.10.5.2";
         };
         iocaste = helper.makeNixOS {
-            hostname = "iocaste";
-            clustered = true;
-            clusterTemplate = "m73";
-            clusterRole = "node";
-            clusterIP = "10.10.5.3";
+          hostname = "iocaste";
+          clustered = true;
+          clusterTemplate = "m73";
+          clusterRole = "node";
+          clusterIP = "10.10.5.3";
         };
         kore = helper.makeNixOS {
-            hostname = "kore";
-            clustered = true;
-            clusterTemplate = "m73";
-            clusterRole = "node";
-            clusterIP = "10.10.5.4";
+          hostname = "kore";
+          clustered = true;
+          clusterTemplate = "m73";
+          clusterRole = "node";
+          clusterIP = "10.10.5.4";
         };
         eukelade = helper.makeNixOS {
-            hostname = "eukelade";
-            clustered = true;
-            clusterTemplate = "m73";
-            clusterRole = "node";
-            clusterIP = "10.10.5.5";
+          hostname = "eukelade";
+          clustered = true;
+          clusterTemplate = "m73";
+          clusterRole = "node";
+          clusterIP = "10.10.5.5";
         };
         harpalyke = helper.makeNixOS {
-            hostname = "harpalyke";
-            clustered = true;
-            clusterTemplate = "m73";
-            clusterRole = "node";
-            clusterIP = "10.10.5.6";
+          hostname = "harpalyke";
+          clustered = true;
+          clusterTemplate = "m73";
+          clusterRole = "node";
+          clusterIP = "10.10.5.6";
         };
 
         ymir = helper.makeNixOS {
@@ -179,7 +191,7 @@
         };
 
         jupiter = helper.makeNixOS {
-            hostname = "jupiter";
+          hostname = "jupiter";
         };
       };
 
@@ -237,6 +249,12 @@
         };
       };
 
+      formatter.${system} = treefmtEval.config.build.wrapper;
+
+      checks.${system} = {
+        formatting = treefmtEval.config.build.check self;
+      };
+
       # TODO: could we expose this on something like "nixosConfigurations.ymir.netboot"?
       packages.${system}.netboot = {
         ymir = {
@@ -246,10 +264,7 @@
         };
       };
 
-      # todo: stolen from wimpysworld, idk what these really mean tbh
-      overlays = import ./overlays { inherit inputs; };
       nixosModules = import ./modules/nixos;
       homeModules = import ./modules/home;
-      #formatter = helper.forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt-rfc-style);
     };
 }
