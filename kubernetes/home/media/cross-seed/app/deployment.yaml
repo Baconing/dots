@@ -29,10 +29,10 @@ spec:
             limits:
               cpu: 300m
               memory: 512Mi
-          command: 
-            - "/usr/bin/catatonit"
-            - "--"
-            - "/usr/local/bin/cross-seed"
+          command:
+            - /usr/bin/catatonit
+            - --
+            - /usr/local/bin/cross-seed
             - daemon
           ports:
             - containerPort: 2468

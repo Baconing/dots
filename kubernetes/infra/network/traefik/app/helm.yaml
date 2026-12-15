@@ -39,9 +39,9 @@ spec:
             forwardedHeaders:
               insecure: false
               trustedIPs:
-                - "10.42.0.0/16" # Pod CIDR in Flannel.
-                - "10.10.254.1/32" # LoadBalancer IP for Traefik.
-                - "10.10.0.0/16" # Node subnet on network.
+                - 10.42.0.0/16 # Pod CIDR in Flannel.
+                - 10.10.254.1/32 # LoadBalancer IP for Traefik.
+                - 10.10.0.0/16 # Node subnet on network.
 
         providers:
           kubernetesIngress:
@@ -53,10 +53,10 @@ spec:
         ingressRoute:
           dashboard:
             enabled: true
-            annotations: 
+            annotations:
               kubernetes.io/ingress.class: traefik
               gethomepage.dev/enabled: "true"
-              gethomepage.dev/href: "https://traefik.saturn.ci" # Need this when using Traefik IngressRoutes
+              gethomepage.dev/href: https://traefik.saturn.ci # Need this when using Traefik IngressRoutes
               gethomepage.dev/name: Traefik
               gethomepage.dev/group: Network
               gethomepage.dev/icon: traefik-proxy
@@ -68,8 +68,8 @@ spec:
             services:
               - name: api@internal
                 kind: TraefikService
-            entryPoints: 
-              - "websecure"
+            entryPoints:
+              - websecure
             middlewares:
               - name: authelia-web
                 namespace: traefik
@@ -87,5 +87,3 @@ spec:
     automated:
       prune: true
       selfHeal: true
-
-  

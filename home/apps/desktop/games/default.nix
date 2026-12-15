@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-    imports = [
-        ./minecraft
-    ];
+  imports = [
+    ./minecraft
+  ];
 }

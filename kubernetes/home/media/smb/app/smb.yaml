@@ -8,7 +8,7 @@ metadata:
   labels:
     name: media
 spec:
-  accessModes: 
+  accessModes:
     - ReadWriteMany
   capacity:
     storage: 21Ti
@@ -35,7 +35,7 @@ metadata:
   labels:
     name: downloads
 spec:
-  accessModes: 
+  accessModes:
     - ReadWriteMany
   capacity:
     storage: 21Ti
@@ -63,7 +63,7 @@ metadata:
   labels:
     name: music
 spec:
-  accessModes: 
+  accessModes:
     - ReadWriteMany
   capacity:
     storage: 21Ti
@@ -82,7 +82,7 @@ spec:
     - file_mode=0664
     - uid=1000
     - gid=1000
-    
+
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -90,7 +90,7 @@ metadata:
   name: media
   namespace: media
 spec:
-  accessModes: 
+  accessModes:
     - ReadWriteMany
   resources:
     requests:
@@ -104,7 +104,7 @@ metadata:
   name: downloads
   namespace: media
 spec:
-  accessModes: 
+  accessModes:
     - ReadWriteMany
   resources:
     requests:
@@ -118,7 +118,7 @@ metadata:
   name: music
   namespace: media
 spec:
-  accessModes: 
+  accessModes:
     - ReadWriteMany
   resources:
     requests:

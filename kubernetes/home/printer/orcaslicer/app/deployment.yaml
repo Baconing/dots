@@ -21,7 +21,7 @@ spec:
             - weight: 10
               preference:
                 matchExpressions:
-                  - key: "feature.node.kubernetes.io/arc-a750"
+                  - key: feature.node.kubernetes.io/arc-a750
                     operator: In
                     values:
                       - "true"

@@ -1,7 +1,7 @@
 # Rekey everything when changing keys.
 # find . -name '*secret*' -exec sops updatekeys -y {} \;
 
-keys: &keys
+keys:
   - &user_bacon age1m3lajqjssue8jnuuhphxp3x0lxagksqpsecgnuxuy46wtag28c5spm5jyr
   - &argocd age17v6mkt3sh9h5j90pgaehrhu0ntdvksh8dw0lc69y3hp508lxxycsd5dynl
   - &host_skoll age1fyrjkzn6w84yya2rkg2z2x5lss8q622faeen2wc4ckjnmecl230qh8sfey
@@ -15,21 +15,22 @@ keys: &keys
 
 creation_rules:
   - path_regex: ^kubernetes[/\\].*(?:\.secret|secret)\.yaml$
-    encrypted_regex: '^(data|stringData)$'
+    encrypted_regex: ^(data|stringData)$
     key_groups:
-    - age:
-      - *user_bacon
-      - *argocd
+      - age:
+          - *user_bacon
+          - *argocd
   - path_regex: ^(nixos|home|modules|lib)[/\\].*\.secret\..+$
     key_groups:
-    - age:
-      - *user_bacon
-      - *host_skoll
-      - *host_callisto
-      - *host_mneme
-      - *host_iocaste
-      - *host_kore
-      - *host_eukelade
-      - *host_harpalyke
-      - *host_jupiter
-# todo: disallow specific keys to access specific paths, i.e. nobody should see kubernetes secrets (only the person uploading kubernetes manifests), nobody sohuld see another machine's secrets, and so on
+      - age:
+          - *user_bacon
+          - *host_skoll
+          - *host_callisto
+          - *host_mneme
+          - *host_iocaste
+          - *host_kore
+          - *host_eukelade
+          - *host_harpalyke
+          - *host_jupiter
+# todo: disallow specific keys to access specific paths, i.e. nobody should see kubernetes secrets
+  # (only the person uploading kubernetes manifests), nobody sohuld see another machine's secrets, and so on

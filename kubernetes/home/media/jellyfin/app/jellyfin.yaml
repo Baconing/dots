@@ -18,11 +18,11 @@ spec:
       affinity:
         nodeAffinity:
           preferredDuringSchedulingIgnoredDuringExecution:
-          - weight: 100
-            preference:
-              matchExpressions:
-              - key: feature.node.kubernetes.io/arc-a750
-                operator: Exists
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: feature.node.kubernetes.io/arc-a750
+                    operator: Exists
       securityContext:
         fsGroup: 1000
         supplementalGroups:
@@ -45,7 +45,7 @@ spec:
             - name: PGID
               value: "1000"
             - name: DOCKER_MODS
-              value: "linuxserver/mods:jellyfin-opencl-intel"
+              value: linuxserver/mods:jellyfin-opencl-intel
           ports:
             - containerPort: 8096
               protocol: TCP
@@ -135,7 +135,7 @@ metadata:
     gethomepage.dev/widget.key: "{{HOMEPAGE_VAR_JELLYFIN_API_KEY}}"
     gethomepage.dev/widget.enableBlocks: "true"
     traefik.ingress.kubernetes.io/router.tls: "true"
-    traefik.ingress.kubernetes.io/router.middlewares: 'traefik-authelia-web@kubernetescrd'
+    traefik.ingress.kubernetes.io/router.middlewares: traefik-authelia-web@kubernetescrd
     external-dns.kubernetes.io/enabled: "true"
     external-dns.kubernetes.io/hostname: jellyfin.saturn.ci
     external-dns.kubernetes.io/target: direct.saturn.ci
@@ -145,11 +145,11 @@ spec:
       hosts:
         - jellyfin.saturn.ci
   rules:
-    - host: "jellyfin.saturn.ci"
+    - host: jellyfin.saturn.ci
       http:
         paths:
-          - path: "/"
-            pathType: "Prefix"
+          - path: /
+            pathType: Prefix
             backend:
               service:
                 name: jellyfin

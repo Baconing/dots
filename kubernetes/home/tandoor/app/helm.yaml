@@ -42,7 +42,7 @@ spec:
             providers:
               - providerId: authelia
                 name: Authelia
-                clientId: "tandoor"
+                clientId: tandoor
                 clientSecret:
                   existingSecret: oidc
                   secretKey: oidc.client_secret
@@ -65,9 +65,9 @@ spec:
 
         env:
           - name: ACCOUNT_EMAIL_VERIFICATION
-            value: "none"
+            value: none
           - name: SOCIALACCOUNT_EMAIL_VERIFICATION
-            value: "none"
+            value: none
 
         postgresql:
           host: postgres-rw.database.svc.cluster.local
@@ -134,7 +134,7 @@ spec:
             enabled: false
           readiness:
             enabled: false
-        
+
         ingress:
           enabled: true
           className: traefik
@@ -154,7 +154,7 @@ spec:
                 - path: /
                   pathType: Prefix
           tls:
-            - hosts: [tandoor.saturn.ci]
+            - hosts: [ tandoor.saturn.ci ]
 
   destination:
     name: in-cluster

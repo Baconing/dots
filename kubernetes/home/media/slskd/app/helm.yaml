@@ -21,14 +21,14 @@ spec:
           tag: 0.26.2
 
         app:
-          timezone: "America/Detroit"
+          timezone: America/Detroit
           existingSecret: slskd-soulseek
 
-          config: 
+          config:
             directories:
               incomplete: /media/downloads/soulseek/incomplete
               downloads: /media/downloads/soulseek/complete
-            
+
             shares:
               directories:
                 - /media/music
@@ -43,7 +43,7 @@ spec:
                 storage_mode: memory
                 workers: 16
                 retention: ~
-            
+
             transfers:
               upload:
                 slots: 20
@@ -117,7 +117,7 @@ spec:
           - name: media
             persistentVolumeClaim:
               claimName: media
-        
+
         volumeMounts:
           - name: media
             mountPath: /media
@@ -161,7 +161,7 @@ spec:
             gethomepage.dev/widget.url: http://slskd.media.svc.cluster.local:5030
             gethomepage.dev/widget.key: "{{HOMEPAGE_VAR_SLSKD_API_KEY}}"
             traefik.ingress.kubernetes.io/router.tls: "true"
-            traefik.ingress.kubernetes.io/router.middlewares: 'traefik-authelia-web@kubernetescrd'
+            traefik.ingress.kubernetes.io/router.middlewares: traefik-authelia-web@kubernetescrd
             external-dns.kubernetes.io/enabled: "true"
             external-dns.kubernetes.io/hostname: slskd.saturn.ci
             external-dns.kubernetes.io/target: direct.saturn.ci
@@ -186,5 +186,3 @@ spec:
     automated:
       prune: true
       selfHeal: true
-
-  

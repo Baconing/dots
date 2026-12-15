@@ -5,9 +5,9 @@ metadata:
   namespace: external
 spec:
   ports:
-  - name: http
-    port: 80
-    targetPort: 80
+    - name: http
+      port: 80
+      targetPort: 80
 ---
 apiVersion: discovery.k8s.io/v1
 kind: EndpointSlice
@@ -24,7 +24,7 @@ ports:
     port: 80
 endpoints:
   - addresses:
-      - "10.254.1.1"
+      - 10.254.1.1
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
@@ -51,7 +51,7 @@ metadata:
     gethomepage.dev/group: Network
     gethomepage.dev/icon: cisco
     traefik.ingress.kubernetes.io/router.tls: "true"
-    traefik.ingress.kubernetes.io/router.middlewares: 'traefik-authelia-web@kubernetescrd'
+    traefik.ingress.kubernetes.io/router.middlewares: traefik-authelia-web@kubernetescrd
     external-dns.kubernetes.io/enabled: "true"
     external-dns.kubernetes.io/hostname: andromeda.sw.saturn.ci
     external-dns.kubernetes.io/target: direct.saturn.ci
@@ -62,11 +62,11 @@ spec:
       hosts:
         - andromeda.sw.saturn.ci
   rules:
-    - host: "andromeda.sw.saturn.ci"
+    - host: andromeda.sw.saturn.ci
       http:
         paths:
-          - path: "/"
-            pathType: "Prefix"
+          - path: /
+            pathType: Prefix
             backend:
               service:
                 name: andromeda-external

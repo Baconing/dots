@@ -99,7 +99,7 @@ metadata:
     gethomepage.dev/widget.url: http://seerr.media.svc.cluster.local:5055
     gethomepage.dev/widget.key: "{{HOMEPAGE_VAR_SEERR_API_KEY}}"
     traefik.ingress.kubernetes.io/router.tls: "true"
-    traefik.ingress.kubernetes.io/router.middlewares: 'traefik-authelia-web@kubernetescrd'
+    traefik.ingress.kubernetes.io/router.middlewares: traefik-authelia-web@kubernetescrd
     external-dns.kubernetes.io/enabled: "true"
     external-dns.kubernetes.io/hostname: seerr.saturn.ci
     external-dns.kubernetes.io/target: direct.saturn.ci
@@ -109,11 +109,11 @@ spec:
       hosts:
         - seerr.saturn.ci
   rules:
-    - host: "seerr.saturn.ci"
+    - host: seerr.saturn.ci
       http:
         paths:
-          - path: "/"
-            pathType: "Prefix"
+          - path: /
+            pathType: Prefix
             backend:
               service:
                 name: seerr

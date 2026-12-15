@@ -1,7 +1,6 @@
-_:
-{
-    imports = [
-        ./forwarding.nix
-        ./wireguard.nix
-    ];
+_: {
+  imports = [
+    ./forwarding.nix
+    ./wireguard.nix
+  ];
 }

@@ -12,44 +12,44 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-  - host: *host
-    http:
-      paths:
-      - pathType: Prefix
-        path: /websocket
-        backend:
-          service:
-            name: *appName
-            port: 
-              name: moonraker-http
-      - pathType: Prefix
-        path: /server
-        backend:
-          service:
-            name: *appName
-            port: 
-              name: moonraker-http
-      - pathType: Prefix
-        path: /printer
-        backend:
-          service:
-            name: *appName
-            port: 
-              name: moonraker-http
-      - pathType: Prefix
-        path: /machine
-        backend:
-          service:
-            name: *appName
-            port: 
-              name: moonraker-http
-      - pathType: Prefix
-        path: /access
-        backend:
-          service:
-            name: *appName
-            port: 
-              name: moonraker-http
+    - host: *host
+      http:
+        paths:
+          - pathType: Prefix
+            path: /websocket
+            backend:
+              service:
+                name: *appName
+                port:
+                  name: moonraker-http
+          - pathType: Prefix
+            path: /server
+            backend:
+              service:
+                name: *appName
+                port:
+                  name: moonraker-http
+          - pathType: Prefix
+            path: /printer
+            backend:
+              service:
+                name: *appName
+                port:
+                  name: moonraker-http
+          - pathType: Prefix
+            path: /machine
+            backend:
+              service:
+                name: *appName
+                port:
+                  name: moonraker-http
+          - pathType: Prefix
+            path: /access
+            backend:
+              service:
+                name: *appName
+                port:
+                  name: moonraker-http
   tls:
     - secretName: *host
       hosts:

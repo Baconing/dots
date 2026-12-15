@@ -47,7 +47,7 @@ spec:
               item exit Exit iPXE and boot from local disk
 
               choose --timeout 5000 --default default-host target && goto switch-target
-              
+
               :switch-target
               chain --autofree ${scripts}/${target} ||
               goto failed
@@ -60,7 +60,7 @@ spec:
               #!ipxe
 
               :start
-              chain --autofree ${scripts}/hosts_${mac:hexhyp} || 
+              chain --autofree ${scripts}/hosts_${mac:hexhyp} ||
               goto default
 
               :default
@@ -102,6 +102,7 @@ spec:
               echo Failed to chainload ${scripts}/${target}
               echo Press any key to continue...
 
+        # yamllint disable rule:line-length
         # TODO: I don't even know if sanboot will really work with ISO images, I might just be better off booting a kernel/initrd.
         # extraFiles:
         #   http:
@@ -120,7 +121,7 @@ spec:
         #       url: https://mirrors.lug.mtu.edu/debian-cd/13.7.0-live/amd64/iso-hybrid/debian-live-13.7.0-amd64-kde.iso
         #     - name: x86_64/iso/debian/live/debian-live-gnome-13.7.0.iso
         #       url: https://mirrors.lug.mtu.edu/debian-cd/13.7.0-live/amd64/iso-hybrid/debian-live-13.7.0-amd64-gnome.iso
-            
+
         #     - name: x86_64/iso/fedora/workstation/fedora-workstation-44-1.7.iso
         #       url: https://mirrors.lug.mtu.edu/fedora/linux/releases/44/Workstation/x86_64/iso/Fedora-Workstation-Live-44-1.7.x86_64.iso
         #     - name: x86_64/iso/fedora/kde/fedora-kde-44-1.7.iso
@@ -151,6 +152,7 @@ spec:
         #       url: https://mirrors.lug.mtu.edu/voidlinux/live/current/void-live-x86_64-20250202-base.iso
         #     - name: x86_64/iso/void/void-xfce-latest.iso
         #       url: https://mirrors.lug.mtu.edu/voidlinux/live/current/void-live-x86_64-20250202-xfce.iso
+        # yamllint enable rule:line-length
 
         service:
           enabled: true
@@ -177,5 +179,3 @@ spec:
     automated:
       prune: true
       selfHeal: true
-
-  

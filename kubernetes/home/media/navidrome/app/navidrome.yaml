@@ -106,7 +106,7 @@ metadata:
     gethomepage.dev/icon: navidrome
     gethomepage.dev/weight: 10
     traefik.ingress.kubernetes.io/router.tls: "true"
-    traefik.ingress.kubernetes.io/router.middlewares: 'traefik-authelia-web@kubernetescrd'
+    traefik.ingress.kubernetes.io/router.middlewares: traefik-authelia-web@kubernetescrd
     external-dns.kubernetes.io/enabled: "true"
     external-dns.kubernetes.io/hostname: navidrome.saturn.ci
     external-dns.kubernetes.io/target: direct.saturn.ci
@@ -116,11 +116,11 @@ spec:
       hosts:
         - navidrome.saturn.ci
   rules:
-    - host: "navidrome.saturn.ci"
+    - host: navidrome.saturn.ci
       http:
         paths:
-          - path: "/"
-            pathType: "Prefix"
+          - path: /
+            pathType: Prefix
             backend:
               service:
                 name: navidrome

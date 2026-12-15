@@ -21,22 +21,22 @@ spec:
           rbac:
             clusterRole:
               extraResources:
-                - apiGroups: [""]
-                  resources: ["secrets"]
-                  verbs: ["get", "list", "watch"]
+                - apiGroups: [ "" ]
+                  resources: [ secrets ]
+                  verbs: [ get, list, watch ]
 
         backgroundController:
           replicas: 3
           rbac:
             clusterRole:
               extraResources:
-                - apiGroups: [""]
-                  resources: ["secrets"]
-                  verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
-                - apiGroups: ["batch"]
-                  resources: ["cronjobs"]
-                  verbs: ["create", "update", "patch", "delete"]
-        
+                - apiGroups: [ "" ]
+                  resources: [ secrets ]
+                  verbs: [ get, list, watch, create, update, patch, delete ]
+                - apiGroups: [ batch ]
+                  resources: [ cronjobs ]
+                  verbs: [ create, update, patch, delete ]
+
         cleanupController:
           replicas: 3
 
@@ -55,5 +55,3 @@ spec:
     automated:
       prune: true
       selfHeal: true
-
-  

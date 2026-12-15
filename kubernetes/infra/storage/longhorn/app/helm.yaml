@@ -16,13 +16,13 @@ spec:
         persistence:
           reclaimPolicy: Retain
           defaultDataLocality: best-effort
-        
+
         defaultSettings:
-          backupTarget: "cifs://10.10.2.2/kubernetes-backup/longhorn"
+          backupTarget: cifs://10.10.2.2/kubernetes-backup/longhorn
           backupTargetCredentialSecret: longhorn-nas
           replicaAutoBalance: best-effort
           defaultDataLocality: best-effort
-          
+
         metrics:
           serviceMonitor:
             enabled: true
@@ -42,7 +42,7 @@ spec:
             gethomepage.dev/group: Storage
             gethomepage.dev/icon: longhorn
             traefik.ingress.kubernetes.io/router.tls: "true"
-            traefik.ingress.kubernetes.io/router.middlewares: 'traefik-authelia-web@kubernetescrd'
+            traefik.ingress.kubernetes.io/router.middlewares: traefik-authelia-web@kubernetescrd
             external-dns.kubernetes.io/enabled: "true"
             external-dns.kubernetes.io/hostname: longhorn.saturn.ci
             external-dns.kubernetes.io/target: direct.saturn.ci
@@ -58,5 +58,3 @@ spec:
     automated:
       prune: false
       selfHeal: true
-
-  

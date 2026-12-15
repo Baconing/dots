@@ -52,9 +52,9 @@ spec:
             allowPrivilegeEscalation: false
           env:
             - name: TZ
-              value: "America/Detroit"
+              value: America/Detroit
             - name: SPOOLMAN_HOST
-              value: "0.0.0.0"
+              value: 0.0.0.0
             - name: SPOOLMAN_PORT
               value: "8000"
             - name: SPOOLMAN_DB_TYPE
@@ -87,4 +87,3 @@ spec:
             httpGet:
               path: /
               port: *httpPort
-      

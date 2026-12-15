@@ -22,13 +22,13 @@ spec:
       valuesObject:
         image:
           repository: lldap/lldap
-          tag: "2026-03-04"
+          tag: 2026-03-04
           variant: ""
 
         lldap:
           baseDN: DC=saturn,DC=ci
           secretName: lldap
-          ldapUserDN: "admin"
+          ldapUserDN: admin
 
         resources:
           requests:
@@ -40,8 +40,8 @@ spec:
 
         ingress:
           enabled: true
-          name: "lldap"
-          ingressClassName: "traefik"
+          name: lldap
+          ingressClassName: traefik
           annotations:
             gethomepage.dev/enabled: "true"
             gethomepage.dev/name: LLDAP
@@ -52,14 +52,14 @@ spec:
             external-dns.kubernetes.io/hostname: ldap.saturn.ci
             external-dns.kubernetes.io/target: direct.saturn.ci
           hosts:
-            - host: "ldap.saturn.ci"
+            - host: ldap.saturn.ci
               paths:
-                - path: "/"
+                - path: /
                   pathType: Prefix
           tls:
-            - secretName: "ldap.saturn.ci"
+            - secretName: ldap.saturn.ci
               hosts:
-                - "ldap.saturn.ci"
+                - ldap.saturn.ci
 
         externalPostgresql:
           enabled: true
@@ -102,5 +102,3 @@ spec:
     automated:
       prune: true
       selfHeal: true
-
-  

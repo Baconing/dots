@@ -1,6 +1,5 @@
-_:
-{
-    imports = [
-        ./games
-    ];
+_: {
+  imports = [
+    ./games
+  ];
 }

@@ -4,7 +4,7 @@ metadata:
   name: termix-data
   namespace: termix
 spec:
-  accessModes: 
+  accessModes:
     - ReadWriteOnce
   resources:
     requests:

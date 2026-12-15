@@ -1,17 +1,16 @@
 # TODO: Remove after switching to Forgejo with instance-wide renovate.
 
 name: Renovate
-on:
+on: # yamllint disable-line rule:truthy
   schedule:
-    # Run every 30 minutes:
-    - cron: '*/30 * * * *'
+    - cron: "*/30 * * * *" # Run every 30 minutes
 
 jobs:
   renovate:
     name: Renovate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - uses: renovatebot/github-action@v46.1.17
         with:

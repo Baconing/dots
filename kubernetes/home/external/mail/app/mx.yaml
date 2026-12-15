@@ -11,4 +11,4 @@ spec:
         value: "false"
     recordType: MX
     targets:
-      - "10 mail.saturn.ci"
+      - 10 mail.saturn.ci

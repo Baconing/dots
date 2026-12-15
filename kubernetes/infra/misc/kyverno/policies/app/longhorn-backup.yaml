@@ -29,25 +29,25 @@ spec:
 
   validations:
     - expression: >-
-        !has(object.spec.storageClassName) || 
-        object.spec.storageClassName != 'longhorn' || 
+        !has(object.spec.storageClassName) ||
+        object.spec.storageClassName != 'longhorn' ||
         (
-          has(object.metadata.labels) && 
-          'recurring-job.longhorn.io/source' in object.metadata.labels && 
+          has(object.metadata.labels) &&
+          'recurring-job.longhorn.io/source' in object.metadata.labels &&
           object.metadata.labels['recurring-job.longhorn.io/source'] == 'enabled' &&
-          'recurring-job-group.longhorn.io/backup' in object.metadata.labels && 
+          'recurring-job-group.longhorn.io/backup' in object.metadata.labels &&
           object.metadata.labels['recurring-job-group.longhorn.io/backup'] == 'enabled'
         ) || (
-          has(object.metadata.labels) && 
-          'backup.kyverno.io/exclude' in object.metadata.labels && 
+          has(object.metadata.labels) &&
+          'backup.kyverno.io/exclude' in object.metadata.labels &&
           object.metadata.labels['backup.kyverno.io/exclude'] == 'true'
         ) || (
-          has(object.metadata.annotations) && 
-          'backup.kyverno.io/exclude' in object.metadata.annotations && 
+          has(object.metadata.annotations) &&
+          'backup.kyverno.io/exclude' in object.metadata.annotations &&
           object.metadata.annotations['backup.kyverno.io/exclude'] == 'true'
         )
       message: >-
         PVCs must be configured for Longhorn backups. Please add the labels
         'recurring-job.longhorn.io/source: enabled' and 'recurring-job-group.longhorn.io/backup: enabled'.
-        If this PVC does not need backups, explicitly acknowledge this by adding the label or annotation 
+        If this PVC does not need backups, explicitly acknowledge this by adding the label or annotation
         'backup.kyverno.io/exclude: "true"'.

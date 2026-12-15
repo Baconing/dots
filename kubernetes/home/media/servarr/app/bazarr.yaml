@@ -107,7 +107,7 @@ metadata:
     gethomepage.dev/widget.url: http://bazarr.media.svc.cluster.local:6767
     gethomepage.dev/widget.key: "{{HOMEPAGE_VAR_BAZARR_API_KEY}}"
     traefik.ingress.kubernetes.io/router.tls: "true"
-    traefik.ingress.kubernetes.io/router.middlewares: 'traefik-authelia-web@kubernetescrd'
+    traefik.ingress.kubernetes.io/router.middlewares: traefik-authelia-web@kubernetescrd
     external-dns.kubernetes.io/enabled: "true"
     external-dns.kubernetes.io/hostname: bazarr.saturn.ci
     external-dns.kubernetes.io/target: direct.saturn.ci
@@ -117,11 +117,11 @@ spec:
       hosts:
         - bazarr.saturn.ci
   rules:
-    - host: "bazarr.saturn.ci"
+    - host: bazarr.saturn.ci
       http:
         paths:
-          - path: "/"
-            pathType: "Prefix"
+          - path: /
+            pathType: Prefix
             backend:
               service:
                 name: bazarr

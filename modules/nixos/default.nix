@@ -1,5 +1,5 @@
 {
-    imports = [
-        ./services/kubernetes
-    ];
+  imports = [
+    ./services/kubernetes
+  ];
 }
