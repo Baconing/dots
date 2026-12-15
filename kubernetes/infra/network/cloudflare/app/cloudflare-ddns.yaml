@@ -21,19 +21,19 @@ spec:
           cpu: 100m
           memory: 32Mi
       containers:
-      - name: ddns
-        image: timothyjmiller/cloudflare-ddns:2.3.0
-        env:
-        - name: CLOUDFLARE_API_TOKEN_FILE
-          value: "/run/secret/cloudflare-api/apiToken"
-        - name: DOMAINS
-          value: "direct.saturn.ci"
-        - name: PROXIED
-          value: "false"
-        volumeMounts:
-          - name: api-key
-            readOnly: true
-            mountPath: "/run/secret/cloudflare-api"
+        - name: ddns
+          image: timothyjmiller/cloudflare-ddns:2.3.0
+          env:
+            - name: CLOUDFLARE_API_TOKEN_FILE
+              value: /run/secret/cloudflare-api/apiToken
+            - name: DOMAINS
+              value: direct.saturn.ci
+            - name: PROXIED
+              value: "false"
+      volumeMounts:
+        - name: api-key
+          readOnly: true
+          mountPath: /run/secret/cloudflare-api
       volumes:
         - name: api-key
           secret:

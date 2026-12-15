@@ -24,7 +24,7 @@ spec:
             type: LoadBalancer
             loadBalancerIP: 10.10.254.30
             port: 25565
-        
+
         resources:
           requests:
             cpu: 100m
@@ -59,6 +59,3 @@ spec:
     automated:
       prune: true
       selfHeal: true
-
-  
-    

@@ -1,5 +1,5 @@
 flannel:
-  podCidr: "10.42.0.0/16"
+  podCidr: 10.42.0.0/16
 
   flannel:
     image:
@@ -9,11 +9,11 @@ flannel:
       image:
         repository: ghcr.io/flannel-io/flannel-cni-plugin
         tag: v1.9.1-flannel3
-    
-    cniBinDir: "/opt/cni/bin"
-    cniConfDir: "/var/lib/rancher/k3s/agent/etc/cni/net.d"
-    
-    backend: "vxlan"
+
+    cniBinDir: /opt/cni/bin
+    cniConfDir: /var/lib/rancher/k3s/agent/etc/cni/net.d
+
+    backend: vxlan
     mtu: 1340
 
     cniConf: |

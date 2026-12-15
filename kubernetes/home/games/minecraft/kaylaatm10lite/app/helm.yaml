@@ -46,13 +46,13 @@ spec:
           eula: "TRUE"
           type: AUTO_CURSEFORGE
           difficulty: easy
-          whitelist: "Baconing,TickleKnees"
-          ops: "Baconing"
+          whitelist: Baconing,TickleKnees
+          ops: Baconing
           enableCommandBlock: true
           spawnProtection: -1
           viewDistance: 32
 
-          motd: "i love you so os sososo so soso so sos o much meow"
+          motd: i love you so os sososo so soso so sos o much meow
 
           autoCurseForge:
             apiKey:
@@ -98,5 +98,3 @@ spec:
     automated:
       prune: true
       selfHeal: true
-
-  

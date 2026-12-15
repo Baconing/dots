@@ -5,9 +5,9 @@ metadata:
   namespace: external
 spec:
   ports:
-  - name: http
-    port: 8123
-    targetPort: 8123
+    - name: http
+      port: 8123
+      targetPort: 8123
 ---
 apiVersion: discovery.k8s.io/v1
 kind: EndpointSlice
@@ -24,7 +24,7 @@ ports:
     port: 8123
 endpoints:
   - addresses:
-      - "10.10.1.3"
+      - 10.10.1.3
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
@@ -51,7 +51,7 @@ metadata:
     gethomepage.dev/group: Home
     gethomepage.dev/icon: home-assistant
     traefik.ingress.kubernetes.io/router.tls: "true"
-    traefik.ingress.kubernetes.io/router.middlewares: 'traefik-authelia-web@kubernetescrd'
+    traefik.ingress.kubernetes.io/router.middlewares: traefik-authelia-web@kubernetescrd
     external-dns.kubernetes.io/enabled: "true"
     external-dns.kubernetes.io/hostname: hass.saturn.ci
     external-dns.kubernetes.io/target: direct.saturn.ci
@@ -61,11 +61,11 @@ spec:
       hosts:
         - hass.saturn.ci
   rules:
-    - host: "hass.saturn.ci"
+    - host: hass.saturn.ci
       http:
         paths:
-          - path: "/"
-            pathType: "Prefix"
+          - path: /
+            pathType: Prefix
             backend:
               service:
                 name: homeassistant-external

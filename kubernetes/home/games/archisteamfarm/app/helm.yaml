@@ -29,7 +29,7 @@ spec:
             enabled: true
             storageClass: longhorn
             size: 100Mi
-        
+
         ingress:
           main:
             enabled: true
@@ -67,5 +67,3 @@ spec:
     automated:
       prune: true
       selfHeal: true
-
-  

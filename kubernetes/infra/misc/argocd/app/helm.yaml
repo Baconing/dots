@@ -19,7 +19,7 @@ spec:
       valuesObject:
         global:
           domain: argocd.saturn.ci
-          
+
           image:
             repository: quay.io/argoproj/argocd
             tag: v3.5.6
@@ -104,7 +104,7 @@ spec:
           haproxy:
             metrics:
               enabled: true
-        
+
         applicationSet:
           replicas: 2
 
@@ -131,7 +131,7 @@ spec:
           #   limits:
           #     cpu: 2
           #     memory: 8Gi
-          
+
           metrics:
             enabled: true
             serviceMonitor:
@@ -142,7 +142,7 @@ spec:
 
         notifications:
           enabled: false
-        
+
         repoServer:
           autoscaling:
             enabled: true
@@ -195,7 +195,7 @@ spec:
             - name: sops-age-key
               secret:
                 secretName: sops-age-key
-        
+
         server:
           autoscaling:
             enabled: true
@@ -224,7 +224,7 @@ spec:
               gethomepage.dev/name: ArgoCD
               gethomepage.dev/group: Infrastructure
               gethomepage.dev/icon: argo-cd
-              traefik.ingress.kubernetes.io/router.middlewares: 'traefik-authelia-web@kubernetescrd'
+              traefik.ingress.kubernetes.io/router.middlewares: traefik-authelia-web@kubernetescrd
               external-dns.kubernetes.io/enabled: "true"
               external-dns.kubernetes.io/hostname: argocd.saturn.ci
               external-dns.kubernetes.io/target: direct.saturn.ci

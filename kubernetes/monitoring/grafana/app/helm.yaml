@@ -28,34 +28,34 @@ spec:
             secretKeyRef:
               name: oidc-grafana
               key: oidc.client_secret
-        
+
         envFromSecrets:
           - name: grafana-postgres
 
         extraInitContainers:
-            - name: init-db
-              image: ghcr.io/onedr0p/postgres-init:17.4
-              env:
-                - name: INIT_POSTGRES_HOST
-                  value: postgres-rw.database.svc.cluster.local
-                - name: INIT_POSTGRES_DBNAME
-                  value: grafana
-                - name: INIT_POSTGRES_SUPER_PASS
-                  valueFrom:
-                    secretKeyRef:
-                      name: postgres-superuser
-                      key: password
-                - name: INIT_POSTGRES_USER
-                  valueFrom:
-                    secretKeyRef:
-                      name: grafana-postgres
-                      key: GRAFANA_DATABASE_USER
-                - name: INIT_POSTGRES_PASS
-                  valueFrom:
-                    secretKeyRef:
-                      name: grafana-postgres
-                      key: GRAFANA_DATABASE_PASS
-        
+          - name: init-db
+            image: ghcr.io/onedr0p/postgres-init:17.4
+            env:
+              - name: INIT_POSTGRES_HOST
+                value: postgres-rw.database.svc.cluster.local
+              - name: INIT_POSTGRES_DBNAME
+                value: grafana
+              - name: INIT_POSTGRES_SUPER_PASS
+                valueFrom:
+                  secretKeyRef:
+                    name: postgres-superuser
+                    key: password
+              - name: INIT_POSTGRES_USER
+                valueFrom:
+                  secretKeyRef:
+                    name: grafana-postgres
+                    key: GRAFANA_DATABASE_USER
+              - name: INIT_POSTGRES_PASS
+                valueFrom:
+                  secretKeyRef:
+                    name: grafana-postgres
+                    key: GRAFANA_DATABASE_PASS
+
         podDisruptionBudget:
           enabled: true
           minAvailable: 1
@@ -66,7 +66,7 @@ spec:
         persistence:
           inMemory:
             enabled: true
-        
+
         initChownData:
           enabled: true
 
@@ -79,7 +79,7 @@ spec:
                 access: proxy
                 url: http://prometheus-operated.monitoring.svc.cluster.local:9090
                 isDefault: true
-        
+
         grafana.ini:
           server:
             root_url: https://grafana.saturn.ci
@@ -139,7 +139,7 @@ spec:
             gethomepage.dev/group: Monitoring
             gethomepage.dev/icon: grafana
             traefik.ingress.kubernetes.io/router.tls: "true"
-            traefik.ingress.kubernetes.io/router.middlewares: 'traefik-authelia-web@kubernetescrd'
+            traefik.ingress.kubernetes.io/router.middlewares: traefik-authelia-web@kubernetescrd
             external-dns.kubernetes.io/enabled: "true"
             external-dns.kubernetes.io/hostname: grafana.saturn.ci
             external-dns.kubernetes.io/target: direct.saturn.ci
@@ -161,5 +161,3 @@ spec:
     automated:
       prune: true
       selfHeal: true
-
-  

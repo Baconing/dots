@@ -4,6 +4,7 @@ metadata:
   name: klipper-config
   namespace: printer
 data:
+  # yamllint disable rule:line-length
   printer.cfg: |
     [include ../kamp/Configuration/Adaptive_Meshing.cfg]
     #[include ../kamp/Configuration/Line_Purge.cfg]
@@ -273,7 +274,7 @@ data:
 
     gcode:
         {action_respond_info(" Running the KAMP_Settings macro does nothing, it is only used for storing KAMP settings. ")}
-  
+
     [gcode_macro SET_ACTIVE_SPOOL]
     gcode:
         {% if params.ID %}
@@ -314,29 +315,29 @@ data:
         {% set bound = params.BOUND|default(20)|int %}
         # Size for small pattern box
         {% set smallpatternsize = SMALLPATTERNSIZE|default(20)|int %}
-        
+
         # Large pattern
             # Max positions, inset by BOUND
             {% set x_min = printer.toolhead.axis_minimum.x %}
             {% if x_min < 0 %}
                 {% set x_min = 0 %}
             {% endif %}
-        
+
             {% set y_min = printer.toolhead.axis_minimum.y %}
             {% if y_min < 0 %}
                 {% set y_min = 0 %}
             {% endif %}
-        
+
             {% set x_min = x_min + bound %}
             {% set x_max = printer.toolhead.axis_maximum.x - bound %}
             {% set y_min = y_min + bound %}
             {% set y_max = printer.toolhead.axis_maximum.y - bound %}
-        
+
         # Small pattern at center
             # Find X/Y center point
             {% set x_center = (printer.toolhead.axis_minimum.x|float + printer.toolhead.axis_maximum.x|float ) / 2 %}
             {% set y_center = (printer.toolhead.axis_minimum.y|float + printer.toolhead.axis_maximum.y|float ) / 2 %}
-            
+
             # Set small pattern box around center point
             {% set x_center_min = x_center - (smallpatternsize/2) %}
             {% set x_center_max = x_center + (smallpatternsize/2) %}
@@ -345,10 +346,10 @@ data:
 
         # Save current gcode state (absolute/relative, etc)
         SAVE_GCODE_STATE NAME=TEST_SPEED
-        
+
         # Output parameters to g-code terminal
         { action_respond_info("TEST_SPEED: starting %d iterations at speed %d, accel %d" % (iterations, speed, accel)) }
-        
+
         # Home and get position for comparison later:
             M400 # Finish moves - https://github.com/AndrewEllis93/Print-Tuning-Guide/issues/66
             G28
@@ -358,14 +359,14 @@ data:
                     QUAD_GANTRY_LEVEL
                     G28 Z
                 {% endif %}
-            {% endif %} 
+            {% endif %}
             # Move 50mm away from max position and home again (to help with hall effect endstop accuracy - https://github.com/AndrewEllis93/Print-Tuning-Guide/issues/24)
             G90
             G1 X{printer.toolhead.axis_maximum.x-50} Y{printer.toolhead.axis_maximum.y-50} F{30*60}
             M400 # Finish moves - https://github.com/AndrewEllis93/Print-Tuning-Guide/issues/66
             G28 X Y
             G0 X{printer.toolhead.axis_maximum.x-1} Y{printer.toolhead.axis_maximum.y-1} F{30*60}
-            G4 P1000 
+            G4 P1000
             GET_POSITION
 
         # Go to starting position
@@ -386,13 +387,13 @@ data:
             G0 X{x_max} Y{y_min} F{speed*60}
             G0 X{x_min} Y{y_max} F{speed*60}
             G0 X{x_max} Y{y_min} F{speed*60}
-            
+
             # Large pattern box
             G0 X{x_min} Y{y_min} F{speed*60}
             G0 X{x_min} Y{y_max} F{speed*60}
             G0 X{x_max} Y{y_max} F{speed*60}
             G0 X{x_max} Y{y_min} F{speed*60}
-        
+
             # Small pattern diagonals
             G0 X{x_center_min} Y{y_center_min} F{speed*60}
             G0 X{x_center_max} Y{y_center_max} F{speed*60}
@@ -400,7 +401,7 @@ data:
             G0 X{x_center_max} Y{y_center_min} F{speed*60}
             G0 X{x_center_min} Y{y_center_max} F{speed*60}
             G0 X{x_center_max} Y{y_center_min} F{speed*60}
-            
+
             # Small pattern box
             G0 X{x_center_min} Y{y_center_min} F{speed*60}
             G0 X{x_center_min} Y{y_center_max} F{speed*60}
@@ -410,7 +411,7 @@ data:
 
         # Restore max speed/accel/accel_to_decel to their configured values
         {% if printer.configfile.settings.printer.minimum_cruise_ratio is defined %}
-            SET_VELOCITY_LIMIT VELOCITY={printer.configfile.settings.printer.max_velocity} ACCEL={printer.configfile.settings.printer.max_accel} MINIMUM_CRUISE_RATIO={printer.configfile.settings.printer.minimum_cruise_ratio} 
+            SET_VELOCITY_LIMIT VELOCITY={printer.configfile.settings.printer.max_velocity} ACCEL={printer.configfile.settings.printer.max_accel} MINIMUM_CRUISE_RATIO={printer.configfile.settings.printer.minimum_cruise_ratio}
         {% else %}
             SET_VELOCITY_LIMIT VELOCITY={printer.configfile.settings.printer.max_velocity} ACCEL={printer.configfile.settings.printer.max_accel} ACCEL_TO_DECEL={printer.configfile.settings.printer.max_accel_to_decel}
         {% endif %}
@@ -421,12 +422,14 @@ data:
             # Go to XY home positions (in case your homing override leaves it elsewhere)
             G90
             G0 X{printer.toolhead.axis_maximum.x-1} Y{printer.toolhead.axis_maximum.y-1} F{30*60}
-            G4 P1000 
+            G4 P1000
             GET_POSITION
 
         # Restore previous gcode state (absolute/relative, etc)
         RESTORE_GCODE_STATE NAME=TEST_SPEED
-        
+  # yamllint enable rule:line-length
+
+
   s2dw.cfg: |
     [mcu s2dw]
     serial: /dev/serial/by-id/usb-Klipper_rp2040_5044340410AF2C1C-if00
@@ -446,7 +449,7 @@ data:
     host: 0.0.0.0
     port: 7125
     klippy_uds_address: /run/klipper/klipper.sock
-    
+
     [machine]
     provider: none
     validate_service: false

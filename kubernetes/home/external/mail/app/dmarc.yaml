@@ -11,4 +11,15 @@ spec:
         value: "false"
     recordType: TXT
     targets:
-      - "\"v=DMARC1; p=quarantine; sp=quarantine; fo=0; adkim=r; aspf=r; pct=100; rf=afrf; ri=86400; rua=mailto:dmarc.report@saturn.ci; ruf=mailto:dmarc.report@saturn.ci\""
+      - >-
+        \"v=DMARC1;
+        p=quarantine;
+        sp=quarantine;
+        fo=0;
+        adkim=r;
+        aspf=r;
+        pct=100;
+        rf=afrf;
+        ri=86400;
+        rua=mailto:dmarc.report@saturn.ci;
+        ruf=mailto:dmarc.report@saturn.ci\"

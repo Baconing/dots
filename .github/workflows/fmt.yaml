@@ -1,8 +1,8 @@
 name: Check Formatting
 
-on:
-  pull_request:
-  push:
+on: # yamllint disable-line rule:truthy
+  pull_request: {}
+  push: {}
 
 permissions:
   contents: read

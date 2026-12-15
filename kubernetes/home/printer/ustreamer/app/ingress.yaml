@@ -14,20 +14,20 @@ spec:
     - host: *host
       http:
         paths:
-        - pathType: Prefix
-          path: "/stream"
-          backend:
-            service:
-              name: *appName
-              port:
-                name: http
-        - pathType: Prefix
-          path: "/snapshot"
-          backend:
-            service:
-              name: *appName
-              port: 
-                name: http
+          - pathType: Prefix
+            path: /stream
+            backend:
+              service:
+                name: *appName
+                port:
+                  name: http
+          - pathType: Prefix
+            path: /snapshot
+            backend:
+              service:
+                name: *appName
+                port:
+                  name: http
   tls:
     - secretName: *host
       hosts:

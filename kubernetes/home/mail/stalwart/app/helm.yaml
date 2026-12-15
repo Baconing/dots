@@ -47,7 +47,7 @@ spec:
             gethomepage.dev/icon: Stalwart
             gethomepage.dev/weight: "1"
             traefik.ingress.kubernetes.io/router.tls: "true"
-            traefik.ingress.kubernetes.io/router.middlewares: 'traefik-authelia-web@kubernetescrd'
+            traefik.ingress.kubernetes.io/router.middlewares: traefik-authelia-web@kubernetescrd
             external-dns.kubernetes.io/enabled: "true"
             external-dns.kubernetes.io/hostname: stalwart.saturn.ci
             external-dns.kubernetes.io/target: direct.saturn.ci
@@ -61,7 +61,7 @@ spec:
             - secretName: stalwart.saturn.ci
               hosts:
                 - stalwart.saturn.ci
-        
+
         dataStore:
           type: postgres
           postgres:
@@ -88,7 +88,7 @@ spec:
           minReplicas: 1
           maxReplicas: 6
           targetCPUUtilizationPercentage: 80
-        
+
         metrics:
           # enabled: true # todo: https://github.com/l4gdev/helm-charts/issues/9
           serviceMonitor:
@@ -106,8 +106,8 @@ spec:
         recovery:
           enabled: false
           adminUser: admin
-          adminPassword: "admin"
-          
+          adminPassword: admin
+
 
   destination:
     name: in-cluster
@@ -120,5 +120,3 @@ spec:
     automated:
       prune: true
       selfHeal: true
-
-  

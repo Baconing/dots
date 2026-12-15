@@ -6,7 +6,7 @@ metadata:
   labels:
     name: paperless-media
 spec:
-  accessModes: 
+  accessModes:
     - ReadWriteMany
   capacity:
     storage: 21Ti
@@ -34,7 +34,7 @@ metadata:
   labels:
     name: paperless-consume
 spec:
-  accessModes: 
+  accessModes:
     - ReadWriteMany
   capacity:
     storage: 21Ti
@@ -62,7 +62,7 @@ metadata:
   labels:
     name: paperless-export
 spec:
-  accessModes: 
+  accessModes:
     - ReadWriteMany
   capacity:
     storage: 21Ti
@@ -89,7 +89,7 @@ metadata:
   name: paperless-media
   namespace: paperless-ngx
 spec:
-  accessModes: 
+  accessModes:
     - ReadWriteMany
   resources:
     requests:
@@ -103,7 +103,7 @@ metadata:
   name: paperless-consume
   namespace: paperless-ngx
 spec:
-  accessModes: 
+  accessModes:
     - ReadWriteMany
   resources:
     requests:
@@ -117,7 +117,7 @@ metadata:
   name: paperless-export
   namespace: paperless-ngx
 spec:
-  accessModes: 
+  accessModes:
     - ReadWriteMany
   resources:
     requests:

@@ -6,7 +6,7 @@ metadata:
   labels:
     name: syncthing-vault
 spec:
-  accessModes: 
+  accessModes:
     - ReadWriteMany
   capacity:
     storage: 21Ti
@@ -32,7 +32,7 @@ metadata:
   name: syncthing-vault
   namespace: syncthing
 spec:
-  accessModes: 
+  accessModes:
     - ReadWriteMany
   resources:
     requests:

@@ -46,7 +46,7 @@ spec:
       valuesObject:
         sharedDevNum: 16
         nodeSelector:
-          intel.feature.node.kubernetes.io/gpu: 'true'
+          "intel.feature.node.kubernetes.io/gpu": "true"
         nodeFeatureRule: true
 
   destination:
@@ -60,5 +60,3 @@ spec:
     automated:
       prune: true
       selfHeal: true
-
-  

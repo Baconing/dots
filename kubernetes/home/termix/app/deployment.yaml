@@ -51,10 +51,10 @@ spec:
             - name: PORT
               value: "8080"
             - name: TRUSTED_PROXIES
-              value: "10.42.0.0/16"
+              value: 10.42.0.0/16
 
             - name: DATABASE_DILECT
-              value: "postgres"
+              value: postgres
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
@@ -72,26 +72,26 @@ spec:
             - name: OIDC_ENV_OVERRIDE
               value: "true"
             - name: OIDC_CLIENT_ID
-              value: "termix"
+              value: termix
             - name: OIDC_CLIENT_SECRET
               valueFrom:
                 secretKeyRef:
                   name: oidc
                   key: oidc.client_secret
             - name: OIDC_ISSUER_URL
-              value: "https://sso.saturn.ci"
+              value: https://sso.saturn.ci
             - name: OIDC_AUTHORIZATION_URL
-              value: "https://sso.saturn.ci/api/oidc/authorization"
+              value: https://sso.saturn.ci/api/oidc/authorization
             - name: OIDC_TOKEN_URL
-              value: "https://sso.saturn.ci/api/oidc/token"
+              value: https://sso.saturn.ci/api/oidc/token
             - name: OIDC_USERINFO_URL
-              value: "https://sso.saturn.ci/api/oidc/userinfo"
+              value: https://sso.saturn.ci/api/oidc/userinfo
             - name: OIDC_SCOPES
-              value: "openid groups profile email"
+              value: openid groups profile email
             - name: OIDC_GROUP_CLAIM
-              value: "groups"
+              value: groups
             - name: OIDC_ADMIN_GROUP
-              value: "administrators"
+              value: administrators
             - name: OIDC_SILENT_LOGIN_DEFAULT
               value: "true"
           volumeMounts:

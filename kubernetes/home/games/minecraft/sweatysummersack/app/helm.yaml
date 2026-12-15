@@ -40,12 +40,13 @@ spec:
           version: 26.1.2
           type: PAPER
           difficulty: hard
-          whitelist: "Baconing,Kamieo_"
-          ops: "Baconing"
+          whitelist: Baconing,Kamieo_
+          ops: Baconing
           enableCommandBlock: true
           spawnProtection: -1
 
-          motd: "holy its the summer minecraft server called sweatysummersack hashtag sweaty summer time my sack is sweaty"
+          motd: >-
+            holy its the summer minecraft server called sweatysummersack hashtag sweaty summer time my sack is sweaty
 
         persistence:
           labels:
@@ -83,5 +84,3 @@ spec:
     automated:
       prune: true
       selfHeal: true
-
-  

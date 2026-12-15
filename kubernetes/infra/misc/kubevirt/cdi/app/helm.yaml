@@ -10,7 +10,7 @@ spec:
 
   source:
     chart: cdi
-    repoURL: https://encircle360-oss.github.io/helm-charts/ 
+    repoURL: https://encircle360-oss.github.io/helm-charts/
     targetRevision: 0.1.1
     helm:
       releaseName: kubevirt-cdi
@@ -18,7 +18,7 @@ spec:
         image:
           registry: quay.io
           repository: kubevirt/cdi-operator
-          tag: "v1.66.1"
+          tag: v1.66.1
 
         resources:
           requests:

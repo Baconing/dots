@@ -27,17 +27,17 @@ spec:
         ingress:
           main:
             enabled: true
-            ingressClassName: "traefik"
+            ingressClassName: traefik
             annotations:
               kubernetes.io/ingress.class: traefik
               traefik.ingress.kubernetes.io/router.tls: "true"
-              traefik.ingress.kubernetes.io/router.middlewares: 'traefik-authelia-web@kubernetescrd'
+              traefik.ingress.kubernetes.io/router.middlewares: traefik-authelia-web@kubernetescrd
               external-dns.kubernetes.io/hostname: saturn.ci
               external-dns.kubernetes.io/target: direct.saturn.ci
             hosts:
-              - host: "saturn.ci"
+              - host: saturn.ci
                 paths:
-                  - path: "/"
+                  - path: /
                     pathType: Prefix
             tls:
               - secretName: saturn.ci
@@ -45,9 +45,9 @@ spec:
                   - saturn.ci
         config:
           settings:
-            title: "Saturn"
+            title: Saturn
             startUrl: https://saturn.ci
-            background: 
+            background:
               image: https://images.unsplash.com/photo-1502790671504-542ad42d5189?auto=format&fit=crop&w=2560&q=80
               blur: sm
             target: _self
@@ -100,7 +100,7 @@ spec:
                   cpu: true
                   memory: true
                   showLabel: true
-                  label: "cluster"
+                  label: cluster
                 nodes:
                   show: true
                   cpu: true
@@ -118,7 +118,7 @@ spec:
             gateway: true
         env:
           - name: HOMEPAGE_ALLOWED_HOSTS
-            value: "saturn.ci"
+            value: saturn.ci
         resources:
           requests:
             memory: 128Mi
@@ -138,5 +138,3 @@ spec:
     automated:
       prune: true
       selfHeal: true
-
-  

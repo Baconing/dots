@@ -67,15 +67,16 @@ spec:
         - name: syncer
           image: bitnami/kubectl:latest
           env:
-            - name: "PVC_NAME"
-              value: "ymir"
-            - name: "SERVICE_NAME"
-              value: "ymir"
-            - name: "NAMESPACE"
-              value: "netboot"
+            - name: PVC_NAME
+              value: ymir
+            - name: SERVICE_NAME
+              value: ymir
+            - name: NAMESPACE
+              value: netboot
           command:
             - /bin/bash
             - -c
+            # yamllint disable rule:line-length
             - |
               set -u
 
@@ -105,9 +106,9 @@ spec:
 
                   if [ "$NEW_IP" != "$CURRENT_K8S_IP" ]; then
                     echo "Match discrepancy found! Target moved to ${NEW_IP}. Updating Kubernetes Endpoint..."
-                    
+
                     PATCH_JSON="{\"subsets\":[{\"addresses\":[{\"ip\":\"${NEW_IP}\"}],\"ports\":[{\"name\":\"iscsi\",\"port\":3260,\"protocol\":\"TCP\"}]}]}"
-                    
+
                     if kubectl patch endpoints -n "${NAMESPACE}" "${SERVICE_NAME}" -p "$PATCH_JSON"; then
                       echo "Successfully routed LoadBalancer to new IP: ${NEW_IP}"
                       LAST_KNOWN_IP="$NEW_IP"
@@ -122,4 +123,3 @@ spec:
 
                 sleep 3
               done
-

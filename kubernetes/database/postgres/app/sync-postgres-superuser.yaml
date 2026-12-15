@@ -17,10 +17,10 @@ spec:
     - name: sync-postgres-superuser-secret
       match:
         resources:
-          kinds: ["Namespace"]
+          kinds: [ Namespace ]
       exclude:
         resources:
-          namespaces: ["database"]
+          namespaces: [ database ]
       generate:
         generateExisting: true
         apiVersion: v1

@@ -56,9 +56,9 @@ spec:
             - name: ISLEY_PORT
               value: "8080"
             - name: ISLEY_DB_DRIVER
-              value: "postgres"
+              value: postgres
             - name: ISLEY_DB_HOST
-              value: "postgres-rw.database.svc.cluster.local"
+              value: postgres-rw.database.svc.cluster.local
             - name: ISLEY_DB_PORT
               value: "5432"
             - name: ISLEY_DB_NAME

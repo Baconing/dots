@@ -11,5 +11,7 @@ spec:
       matchFeatures:
         - feature: usb.device
           matchExpressions:
-            vendor: {op: In, value: ["1a86"]}
-            device: {op: In, value: ["7523"]} # Technically this is just a CH340 USB to Serial adapter, but I don't think that'll be anywhere else on the cluster so...
+            vendor: { op: In, value: [ 1a86 ] }
+            device: { op: In, value: [ "7523" ] }
+            # Technically this is just a CH340 USB to Serial adapter,
+              # but I don't think that'll be anywhere else on the cluster so...

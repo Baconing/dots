@@ -40,14 +40,14 @@ spec:
           version: "26.3"
           type: PURPUR
           difficulty: hard
-          whitelist: "Baconing,Kamieo_,Im_Breez,TickleKnees"
-          ops: "Baconing"
+          whitelist: Baconing,Kamieo_,Im_Breez,TickleKnees
+          ops: Baconing
           enableCommandBlock: true
           spawnProtection: -1
           viewDistance: 32
           icon: https://github.com/Baconing/dots/blob/master/kubernetes/home/games/minecraft/gooncraft-reborn/app/icon.png?raw=true
 
-          motd: "gooncraft its back its reborn it totally existed b4"
+          motd: gooncraft its back its reborn it totally existed b4
 
           modrinth:
             projects:
@@ -96,5 +96,3 @@ spec:
     automated:
       prune: true
       selfHeal: true
-
-  

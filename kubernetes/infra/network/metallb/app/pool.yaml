@@ -4,7 +4,7 @@ metadata:
   name: homelab-pool
   namespace: metallb-system
 spec:
-  addresses: [ "10.10.254.0/24" ]
+  addresses: [ 10.10.254.0/24 ]
 ---
 apiVersion: metallb.io/v1beta1
 kind: L2Advertisement
@@ -12,4 +12,4 @@ metadata:
   name: homelab-l2advertisement
   namespace: metallb-system
 spec:
-  ipAddressPools: [ "homelab-pool" ]
+  ipAddressPools: [ homelab-pool ]

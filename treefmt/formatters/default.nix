@@ -1,5 +1,5 @@
 _: {
   programs = {
-    nixfmt.enable = true;
+    # nixfmt.enable = true;
   };
 }

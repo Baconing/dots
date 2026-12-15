@@ -18,13 +18,13 @@ spec:
     - host: *host
       http:
         paths:
-        - pathType: Prefix
-          path: "/"
-          backend:
-            service:
-              name: *appName
-              port: 
-                name: http
+          - pathType: Prefix
+            path: /
+            backend:
+              service:
+                name: *appName
+                port:
+                  name: http
   tls:
     - secretName: *host
       hosts:

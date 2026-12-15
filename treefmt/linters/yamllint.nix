@@ -41,7 +41,7 @@ _: {
           ignore-shebangs = true;
           min-spaces-from-content = 1;
         };
-        comments-indentation = "enable";
+        comments-indentation = "disable";
         document-end = "disable";
         document-start = "disable";
         empty-lines = "enable";
@@ -54,7 +54,7 @@ _: {
         };
         key-ordering = "disable";
         line-length = {
-          max = 80;
+          max = 120;
           allow-non-breakable-words = true;
           allow-non-breakable-inline-mappings = true;
         };
