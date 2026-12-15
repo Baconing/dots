@@ -12,5 +12,6 @@ resources:
   - ../paperless/app.yaml
   - ../printer/app.yaml
   - ../syncthing/app.yaml
+  - ../tandoor/app.yaml
   - ../termix/app.yaml
   - ../vaultwarden/app.yaml
