@@ -1,7 +1,7 @@
 _: {
   programs.yamllint = {
     enable = true;
-    
+
     excludes = [
       ".*(?:\.secret|secret)\.yaml$"
     ];

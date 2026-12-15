@@ -1,6 +1,7 @@
-{ desktop, lib, ... }: 
+{ desktop, lib, ... }:
 {
-    imports = [
-        ./console
-    ] ++ lib.optional (desktop) ./desktop;
+  imports = [
+    ./console
+  ]
+  ++ lib.optional (desktop) ./desktop;
 }

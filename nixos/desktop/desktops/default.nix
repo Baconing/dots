@@ -1,6 +1,5 @@
-_:
-{
-    imports = [
-        ./plasma
-    ];
+_: {
+  imports = [
+    ./plasma
+  ];
 }

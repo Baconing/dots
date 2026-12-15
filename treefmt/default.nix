@@ -1,7 +1,7 @@
 _: {
   imports = [
-    ./formatters
-    ./linters
+    ./excludes.nix
+    ./programs
   ];
 
   projectRootFile = "README.md";

@@ -1,9 +1,8 @@
 { pkgs, username, ... }:
 {
-  home.packages = with pkgs;
-    [
-      git-credential-oauth
-    ];
+  home.packages = with pkgs; [
+    git-credential-oauth
+  ];
 
   programs = {
     git = {
@@ -11,11 +10,11 @@
       package = pkgs.gitFull;
       lfs.enable = true;
       settings = {
-        user =  {
+        user = {
           name = "Brenden (Baconing) Freier";
-	  email = if username == "bkfreier" then "bkfreier@mtu.edu" else "iam@baconi.ng";
-	};
-	push.autoSetupRemote = true;
+          email = if username == "bkfreier" then "bkfreier@mtu.edu" else "iam@baconi.ng";
+        };
+        push.autoSetupRemote = true;
         pull.rebase = false;
         credential = {
           helper = [

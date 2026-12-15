@@ -1,6 +1,5 @@
-_:
-{
-    imports = [
-        ./bluetooth.nix
-    ];
+_: {
+  imports = [
+    ./bluetooth.nix
+  ];
 }

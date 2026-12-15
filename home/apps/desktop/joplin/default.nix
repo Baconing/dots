@@ -1,8 +1,7 @@
 # TODO: Sync
 
-_:
-{
-    programs.joplin-desktop = {
-        enable = true;
-    };
+_: {
+  programs.joplin-desktop = {
+    enable = true;
+  };
 }

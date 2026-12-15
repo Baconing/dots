@@ -1,6 +1,5 @@
-_:
-{
-    programs.eclipse = {
-        enable = true;
-    };
+_: {
+  programs.eclipse = {
+    enable = true;
+  };
 }
