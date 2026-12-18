@@ -2,9 +2,15 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
+    ":configMigration",
+
     "docker:enableMajor",
+    "docker:pinDigests",
+    "helpers:pinGitHubActionDigests",
+
     ":disableRateLimiting",
     ":dependencyDashboard",
+
     ":semanticCommitTypeAll(chore)",
     ":label(dependencies)"
   ],
