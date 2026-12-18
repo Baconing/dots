@@ -1,0 +1,74 @@
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantConfiguration
+metadata:
+  name: hass-config
+  namespace: hass
+spec:
+  homeAssistantRef:
+    name: hass
+  configuration: |
+    homeassistant:
+      name: Home
+      latitude: !secret "latitude"
+      longitude: !secret "longitude"
+      unit_system: imperial
+      currency: USD
+      country: US
+      time_zone: America/Detroit
+
+    auth_oidc:
+      client_id: hass
+      client_secret: !secret "oauth_client_secret"
+      display_name: Authelia
+      discovery_url: https://sso.saturn.ci/.well-known/openid-configuration
+      id_token_signing_alg: RS256
+      groups_scope: groups
+      claims:
+        display_name: preferred_username
+        username: username
+        groups: groups
+      roles:
+        admin: administrator
+        user: hass
+      features:
+        default_redirect: true
+        automatic_person_creation: true
+
+    assist_pipeline: {}
+
+    energy: {}
+
+    go2rtc: {}
+
+    history: {}
+
+    homeassistant_alerts: {}
+
+    logbook: {}
+
+    # TODO ?
+    # media_source: {}
+
+    mobile_app:
+
+    stream:
+
+    sun:
+
+    usage_prediction:
+
+  http:
+    corsDomains:
+      - https://hass.saturn.ci
+    trustProxy: true
+    useXForwardedFor: true
+  recorder:
+    enabled: true
+    databaseSecretRef:
+      name: database
+      key: connection-string
+  mqtt:
+    broker: mqtt://mosquitto.mqtt.svc.cluster.local:1883
+    username: "!secret mqtt_user"
+    password: "!secret mqtt_password"
+    clientId: hass
