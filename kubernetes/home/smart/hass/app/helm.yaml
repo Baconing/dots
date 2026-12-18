@@ -1,0 +1,56 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hass-operator-helm
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+
+  source:
+    chart: homeassistant-operator
+    repoURL: oci://ghcr.io/przemekhys/charts/homeassistant-operator
+    targetRevision: 1.8.0
+    helm:
+      releaseName: hass-operator
+      valuesObject:
+        image:
+          repository: ghcr.io/przemekhys/homeassistant-operator
+          tag: 1.8.0
+
+        nameOverride: hass-operator
+
+        resources:
+          limits:
+            cpu: 500m
+            memory: 128Mi
+          requests:
+            cpu: 10m
+            memory: 64Mi
+
+        webhook:
+          enabled: true
+          certManager: {}
+            # TODO
+
+        metrics:
+          enabled: true
+          certManager: {}
+            # TODO
+          serviceMonitor:
+            enabled: true
+            interval: 30s
+            scrapeTimeout: 10s
+
+  destination:
+    name: in-cluster
+    namespace: hass
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - FailOnSharedResource=true
+    automated:
+      prune: true
+      selfHeal: true
