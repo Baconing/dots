@@ -1,0 +1,11 @@
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantCommunityRepository
+metadata:
+  name: oidc
+  namespace: hass
+spec:
+  homeAssistantRef:
+    name: hass
+  category: plugin
+  repository: christiaangoossens/hass-oidc-auth
+  ref: v1.4.0
