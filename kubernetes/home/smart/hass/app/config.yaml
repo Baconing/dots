@@ -1,0 +1,23 @@
+apiVersion: ha.homeassistant.io/v1
+kind: HomeAssistantConfiguration
+metadata:
+  name: hass-config
+  namespace: hass
+spec:
+  homeAssistantRef:
+    name: hass
+  configuration: |
+    TODO
+  http:
+    corsDomains:
+      - https://hass.saturn.ci
+    trustProxy: true
+    useXForwardedFor: true
+  recorder:
+    enabled: true
+    databaseSecretRef:
+      name: database
+      key: connection-string
+  mqtt:
+    # TODO
+  
