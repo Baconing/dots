@@ -1,0 +1,98 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: minecraft-huzzcraft-helm
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+
+  source:
+    chart: minecraft
+    repoURL: https://itzg.github.io/minecraft-server-charts/
+    targetRevision: 5.3.1
+    helm:
+      releaseName: huzzcraft
+      valuesObject:
+        image:
+          repository: itzg/minecraft-server
+          tag: 2026.10.1-java21-jdk
+          pullPolicy: IfNotPresent
+
+        resources:
+          requests:
+            cpu: 256m
+            memory: 1024Mi
+          limits:
+            cpu: 2
+            memory: 6144Mi
+
+        extraEnv:
+          INIT_MEMORY: 1024M
+          MAX_MEMORY: 5760M
+
+        livenessProbe:
+          initialDelaySeconds: 300 # 5 minutes
+
+        workloadAsStatefulSet: true
+        strategyType: OnDelete
+
+        minecraftServer:
+          eula: "TRUE"
+          type: PURPUR
+          version: 1.21.4
+
+          whitelist: "Baconing,Kamieo_"
+          ops: "Baconing"
+          
+          difficulty: easy
+          enableCommandBlock: true
+          spawnProtection: -1
+          viewDistance: 32
+
+          motd: "HuzzCraft Official Server Inc. (Incorporated)"
+
+          modrinth:
+            projects:
+              - paper:inventoryrollbackplus
+            downloadDependencies: required
+
+        persistence:
+          labels:
+            recurring-job.longhorn.io/source: enabled
+            recurring-job-group.longhorn.io/backup: enabled
+          storageClass: longhorn
+          dataDir:
+            enabled: true
+            Size: 2Gi
+            accessModes:
+              - ReadWriteOnce
+
+        serviceAnnotations:
+          mc-router.itzg.me/externalServerName: huzzcraft.minecraft.saturn.ci
+          external-dns.kubernetes.io/enabled: "true"
+          external-dns.kubernetes.io/hostname: huzzcraft.minecraft.saturn.ci
+          external-dns.kubernetes.io/target: direct.saturn.ci
+          external-dns.kubernetes.io/cloudflare-proxied: "false"
+
+  destination:
+    name: in-cluster
+    namespace: minecraft
+
+  ignoreDifferences:
+    - group: apps
+      kind: StatefulSet
+      jsonPointers:
+        - /spec/replicas
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - FailOnSharedResource=true
+      - RespectIgnoreDifferences=true
+    automated:
+      prune: true
+      selfHeal: true
+
+  

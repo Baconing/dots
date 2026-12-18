@@ -1,0 +1,88 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: minecraft-bruzzcraft-helm
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+
+  source:
+    chart: minecraft
+    repoURL: https://itzg.github.io/minecraft-server-charts/
+    targetRevision: 5.3.1
+    helm:
+      releaseName: bruzzcraft
+      valuesObject:
+        image:
+          repository: itzg/minecraft-server
+          tag: 2026.10.1-java21-jdk
+          pullPolicy: IfNotPresent
+
+        resources:
+          requests:
+            cpu: 256m
+            memory: 1024Mi
+          limits:
+            cpu: 2
+            memory: 6144Mi
+
+        extraEnv:
+          INIT_MEMORY: 1024M
+          MAX_MEMORY: 5760M
+
+        workloadAsStatefulSet: true
+        strategyType: RollingUpdate
+
+        minecraftServer:
+          eula: "TRUE"
+          version: "1.21.4"
+          type: PURPUR
+          
+          whitelist: "Baconing,Kamieo_"
+          ops: "Baconing"
+
+          difficulty: easy
+          enableCommandBlock: true
+          spawnProtection: -1
+          viewDistance: 32
+
+        persistence:
+          labels:
+            recurring-job.longhorn.io/source: enabled
+            recurring-job-group.longhorn.io/backup: enabled
+          storageClass: longhorn
+          dataDir:
+            enabled: true
+            Size: 1Gi
+            accessModes:
+              - ReadWriteOnce
+
+        serviceAnnotations:
+          mc-router.itzg.me/externalServerName: bruzzcraft.minecraft.saturn.ci
+          external-dns.kubernetes.io/enabled: "true"
+          external-dns.kubernetes.io/hostname: bruzzcraft.minecraft.saturn.ci
+          external-dns.kubernetes.io/target: direct.saturn.ci
+          external-dns.kubernetes.io/cloudflare-proxied: "false"
+
+  ignoreDifferences:
+    - group: apps
+      kind: StatefulSet
+      jsonPointers:
+        - /spec/replicas
+
+  destination:
+    name: in-cluster
+    namespace: minecraft
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - FailOnSharedResource=true
+      - RespectIgnoreDifferences=true
+    automated:
+      prune: true
+      selfHeal: true
+
+  

@@ -1,0 +1,94 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: minecraft-shittyassmc-helm
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+
+  source:
+    chart: minecraft
+    repoURL: https://itzg.github.io/minecraft-server-charts/
+    targetRevision: 5.3.1
+    helm:
+      releaseName: shittyassmc
+      valuesObject:
+        image:
+          repository: itzg/minecraft-server
+          tag: 2026.10.1-java17-jdk
+          pullPolicy: IfNotPresent
+
+        resources:
+          requests:
+            cpu: 256m
+            memory: 1024Mi
+          limits:
+            cpu: 2
+            memory: 6144Mi
+
+        extraEnv:
+          INIT_MEMORY: 1024M
+          MAX_MEMORY: 5760M
+
+        livenessProbe:
+          initialDelaySeconds: 300 # 5 minutes
+
+        workloadAsStatefulSet: true
+        strategyType: OnDelete
+
+        minecraftServer:
+          eula: "TRUE"
+          type: FORGE
+          version: 1.20.1
+          forgeVersion: 48.4.0
+
+          whitelist: "Baconing,Kamieo_,Im_Breez,Beamnboii"
+          ops: "Baconing"
+          
+          difficulty: hard
+          enableCommandBlock: true
+          spawnProtection: -1
+          viewDistance: 32
+
+          motd: "this is the kamiokmiencraftserver 2026"
+
+        persistence:
+          labels:
+            recurring-job.longhorn.io/source: enabled
+            recurring-job-group.longhorn.io/backup: enabled
+          storageClass: longhorn
+          dataDir:
+            enabled: true
+            Size: 2Gi
+            accessModes:
+              - ReadWriteOnce
+
+        serviceAnnotations:
+          mc-router.itzg.me/externalServerName: kamieoktheminecraftserver.minecraft.saturn.ci
+          external-dns.kubernetes.io/enabled: "true"
+          external-dns.kubernetes.io/hostname: kamieoktheminecraftserver.minecraft.saturn.ci
+          external-dns.kubernetes.io/target: direct.saturn.ci
+          external-dns.kubernetes.io/cloudflare-proxied: "false"
+
+  destination:
+    name: in-cluster
+    namespace: minecraft
+
+  ignoreDifferences:
+    - group: apps
+      kind: StatefulSet
+      jsonPointers:
+        - /spec/replicas
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - FailOnSharedResource=true
+      - RespectIgnoreDifferences=true
+    automated:
+      prune: true
+      selfHeal: true
+
+  
