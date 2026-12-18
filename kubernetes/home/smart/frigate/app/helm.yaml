@@ -1,0 +1,151 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: frigate-helm
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+
+  source:
+    chart: frigate
+    repoURL: https://blakeblackshear.github.io/blakeshome-charts/
+    targetRevision: 7.3.0
+    helm:
+      releaseName: frigate
+      valuesObject:
+        image:
+          repository: ghcr.io/blakeblackshear/frigate
+          tag: 0.18.4
+
+        config: |
+          mqtt: {}
+            # TODO
+
+          detectors:
+            coral:
+              type: edgetpu
+              device: pci
+            cpu1:
+              type: cpu
+
+          detect:
+            enabled: True
+            fps: 5
+
+          proxy:
+            header_map:
+              user: Remote-User
+              role: Remote-Groups
+              role_map:
+                admin:
+                  - administrators
+                viewer:
+                  - camera-viewer
+              default_role: viewer
+          
+          auth:
+            enabled: False
+
+          audio:
+            enabled: True
+            max_not_heard: 30
+            min_volume: 500
+
+          genai: {}
+            # TODO
+
+          motion:
+            enabled: True
+
+          notifications: {}
+            # TODO
+
+          record:
+            enabled: True
+            continuous:
+              days: 7
+            motion:
+              days: 14
+            alerts:
+              pre_capture: 60
+              post_capture: 60
+              retain:
+                days: 14
+                mode: all
+            detections:
+              pre_capture: 60
+              post_capture: 60
+              retain:
+                days: 14
+                mode: all
+
+          snapshots:
+            enabled: True
+            timestamp: True
+            bounding_box: True
+            retain:
+              days: 14
+          quality: 60
+
+          semantic_search:
+            enabled: True
+            model_size: large # TODO: genai instead
+
+          face_recognition:
+            enabled: True
+            model_size: large
+
+          lpr: {}
+            # TODO
+
+          audio_transcription:
+            enabled: True
+            device: CPU # TODO: gpu: cuda only
+            model_size: large
+
+          classification:
+            bird: {}
+              # TODO
+            custom:
+              model_name:
+                enabled: True
+                # TODO -- GH: 309
+
+          timestamp_style:
+            position: br
+            format: "%d-%m-%Y %H:%M:%S"
+            effect: Solid
+
+          cameras:
+            front_door:
+              ffmpeg:
+                inputs:
+                  - path: rtsp://viewer:{FRIGATE_RTSP_PASSWORD}
+
+          
+          
+
+        coral:
+          enabled: true
+          path: /dev/apex_0
+
+        shmSize: 1Gi
+
+        tmpfs:
+          enabled: true
+          sizeLimit: 1Gi
+
+
+  destination:
+    name: in-cluster
+    namespace: frigate
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - FailOnSharedResource=true
+    automated:
+      prune: true
+      selfHeal: true
