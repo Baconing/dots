@@ -24,6 +24,13 @@ spec:
           repository: ghcr.io/justarchinet/archisteamfarm
           tag: 6.3.11.7
 
+        controllers:
+          main:
+            containers:
+              main:
+                resources:
+                  
+
         persistence:
           data:
             enabled: true
