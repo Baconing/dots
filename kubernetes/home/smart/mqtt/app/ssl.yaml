@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: mqttx.saturn.ci
+  namespace: mqtt
+spec:
+  secretName: mqttx.saturn.ci
+  issuerRef:
+    name: letsencrypt
+    kind: ClusterIssuer
+  dnsNames:
+    - mqttx.saturn.ci
