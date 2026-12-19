@@ -1,0 +1,128 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mosquitto-helm
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+
+  source:
+    chart: mosquitto
+    repoURL: oci://ghcr.io/helmforgedev/helm/mosquitto
+    targetRevision: 1.6.1
+    helm:
+      releaseName: mosquitto
+      valuesObject:
+        architecture: 
+          mode: federated
+
+        image:
+          repository: eclipse-mosquitto
+          tag: 2.1.4-alpine
+
+        broker:
+          replicaCount: 3
+
+          extraConfig: |
+            password_file /var/private/mosquitto/passwd
+            # TODO: https://github.com/iotinga/mosquitto-oauth-plugin
+
+
+          tls: {}
+            # TODO
+
+          persistence:
+            enabled: true
+            storageClass: longhorn
+            size: 1Gi
+
+        auth:
+          enabled: false
+
+        acl:
+          enabled: true
+          rules: |
+            topic deny #
+
+            user bacon
+            topic readwrite #
+
+        websocketIngress:
+          enabled: true
+          ingressClassName: traefik
+          annotations:
+            gethomepage.dev/enabled: "false"
+            traefik.ingress.kubernetes.io/router.tls: "true"
+          hosts:
+            - host: mqttx.saturn.ci
+              paths:
+                - path: /mqtt
+                  pathType: Prefix
+          tls:
+            - secretName: mqttx.saturn.ci
+              hosts:
+                - mqttx.saturn.ci
+
+        mqttxWeb:
+          enabled: true
+          image:
+            repository: emqx/mqttx-web
+            tag: v1.13.1
+          ingress:
+            enabled: true
+            annotations:
+              gethomepage.dev/enabled: "true"
+              gethomepage.dev/name: MQTTX
+              gethomepage.dev/group: Home
+              gethomepage.dev/icon: mqttx
+              traefik.ingress.kubernetes.io/router.tls: "true"
+              external-dns.kubernetes.io/enabled: "true"
+              external-dns.kubernetes.io/hostname: mqttx.saturn.ci
+              external-dns.kubernetes.io/target: direct.saturn.ci
+            hosts:
+              - host: mqttx.saturn.ci
+                paths:
+                  - path: /
+                    pathType: Prefix
+            tls:
+              - secretName: mqttx.saturn.ci
+                hosts:
+                  - mqttx.saturn.ci
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
+
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 200m
+            memory: 256Mi
+
+        extraVolumes:
+          - name: mqtt-passwd
+            secret:
+              secretName: mqtt-passwd
+
+        extraVolumeMounts:
+          - name: mqtt-passwd
+            mountPath: /var/private/mosquitto
+
+  destination:
+    name: in-cluster
+    namespace: mqtt
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - FailOnSharedResource=true
+    automated:
+      prune: true
+      selfHeal: true
