@@ -24,6 +24,10 @@
           ];
           bitbucketAuthModes = "oauth";
         };
+        alias = {
+          pushf = "push --force-with-lease --force-if-includes";
+          amend = "commit --amend";
+        };
       };
       signing = {
         signByDefault = true;
