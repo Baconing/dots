@@ -229,6 +229,12 @@ spec:
               external-dns.kubernetes.io/hostname: argocd.saturn.ci
               external-dns.kubernetes.io/target: direct.saturn.ci
 
+          certificate:
+            enabled: true
+            issuer:
+              name: letsencrypt
+              kind: ClusterIssuer
+
   destination:
     name: in-cluster
     namespace: argocd
