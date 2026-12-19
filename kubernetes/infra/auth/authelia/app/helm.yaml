@@ -233,6 +233,9 @@ spec:
                   - isley.saturn.ci
                   - tandoor.saturn.ci
 
+                  # smarthome
+                  - mqttx.saturn.ci
+
                   # external services
                   - nas.saturn.ci
                   - hass.saturn.ci
