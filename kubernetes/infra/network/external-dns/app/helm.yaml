@@ -28,8 +28,8 @@ spec:
 
         provider:
           name: cloudflare
-        extraArgs:
-          - --cloudflare-proxied
+        # extraArgs:
+        #   - --cloudflare-proxied
         env:
           - name: CF_API_TOKEN
             valueFrom:
