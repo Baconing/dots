@@ -73,7 +73,7 @@ spec:
                   - BackgroundScanReport
                   - ClusterBackgroundScanReport
 
-            admin.enabled: "false"
+            admin.enabled: "true"
 
             oidc.config: |
               name: Authelia
