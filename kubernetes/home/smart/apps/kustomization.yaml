@@ -3,3 +3,4 @@ kind: Kustomization
 resources:
   - ../hass/app.yaml
   - ../mqtt/app.yaml
+  - ../zigbee/app.yaml
