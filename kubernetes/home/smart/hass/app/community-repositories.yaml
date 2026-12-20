@@ -1,6 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: hass-community-repositories
-  namespace: hass
-data: {}
