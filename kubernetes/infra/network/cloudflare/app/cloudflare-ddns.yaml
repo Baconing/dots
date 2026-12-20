@@ -33,7 +33,7 @@ spec:
       volumeMounts:
         - name: api-key
           readOnly: true
-          mountPath: /run/secret/cloudflare-api
+          mountPath: /run/secret/cloudflare-api/apiToken
       volumes:
         - name: api-key
           secret:
