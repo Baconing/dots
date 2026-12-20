@@ -1,0 +1,91 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: minecraft-monifactory-helm
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+
+  source:
+    chart: minecraft
+    repoURL: https://itzg.github.io/minecraft-server-charts/
+    targetRevision: 5.3.1
+    helm:
+      releaseName: monifactory
+      valuesObject:
+        image:
+          repository: itzg/minecraft-server
+          tag: 2026.10.1-java21-jdk
+          pullPolicy: IfNotPresent
+
+        resources:
+          requests:
+            cpu: 1
+            memory: 4096Mi
+          limits:
+            cpu: 4
+            memory: 8192Mi
+
+        extraEnv:
+          INIT_MEMORY: 4096M
+          MAX_MEMORY: 7808M
+
+        livenessProbe:
+          initialDelaySeconds: 300 # 5 minutes
+
+        workloadAsStatefulSet: true
+        strategyType: OnDelete
+
+        minecraftServer:
+          eula: "TRUE"
+          type: AUTO_CURSEFORGE
+          whitelist: "Baconing,Triplapeeck"
+          ops: "Baconing"
+          overrideServerProperties: false
+
+          autoCurseForge:
+            apiKey:
+              existingSecret: curseforge-api-token
+            slug: monifactory
+            fileId: "5611704"
+
+        persistence:
+          labels:
+            recurring-job.longhorn.io/source: enabled
+            recurring-job-group.longhorn.io/backup: enabled
+          storageClass: longhorn
+          dataDir:
+            enabled: true
+            Size: 4Gi
+            accessModes:
+              - ReadWriteOnce
+
+        serviceAnnotations:
+          mc-router.itzg.me/externalServerName: monifactory.minecraft.saturn.ci
+          external-dns.kubernetes.io/enabled: "true"
+          external-dns.kubernetes.io/hostname: monifactory.minecraft.saturn.ci
+          external-dns.kubernetes.io/target: direct.saturn.ci
+          external-dns.kubernetes.io/cloudflare-proxied: "false"
+
+  destination:
+    name: in-cluster
+    namespace: minecraft
+
+  ignoreDifferences:
+    - group: apps
+      kind: StatefulSet
+      jsonPointers:
+        - /spec/replicas
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - FailOnSharedResource=true
+      - RespectIgnoreDifferences=true
+    automated:
+      prune: true
+      selfHeal: true
+
+  
