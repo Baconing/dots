@@ -241,6 +241,7 @@ spec:
                   # smarthome
                   - hass.saturn.ci
                   - mqttx.saturn.ci
+                  - zigbee.saturn.ci
 
                   # external services
                   - nas.saturn.ci
