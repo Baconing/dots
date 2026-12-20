@@ -51,7 +51,7 @@ All my hardware is listed here regardless of their management state by this repo
 | `tethys`   | [ThinkPad P17 Gen 1]           | [Intel Core i7-10850H]  | 32GB  | 512GB🏃+256GB🏃       | [NVIDIA Quadro T2000 Mobile / Max-Q] + 10th Gen Intel UHD Graphics (@ 1.15 GHz) | 💻      | 🎭(🐧+🪟)        | 🤷    | Primary Laptop                                         |
 | `tarvos`   | [Microsoft Surface Pro 7]      | [Intel Core i7-1065G7]  | 16GB  | 256GB🏃               | Intel Iris Plus Graphics (@ 1.10 GHz)                                           | 💻      | ❄              | ✅     | Secondary/Portable Laptop                             |
 | `skoll`    | [MSI MPG B550 GAMING PLUS]     | [AMD Ryzen 7 2700X]     | 32GB  | 500GB🚶               | TBA                                                                             | ☁     | ❄               | ⏲    | Primary Compute                                        |
-| `hyperion` | [HP ProDesk 400 G3 SFF]        | [Intel Core i3-6100]    | 4GB   | 256GB🚶               | [Intel HD Graphics 530]                                                         | 🛜     | 🔍(OPNSense)     | 🤷    | Router                                                 |
+| `hyperion` | [HP ProDesk 400 G3 SFF]        | [Intel Core i3-6100]    | 4GB   | 256GB🚶               | [Intel HD Graphics 530]                                                         | 🛜     | ❄               | ✅    | Router                                                 |
 | `phoebe`   | [Asus H81M-A]                  | [Intel Core i3-4150T]   | 16GB  | 64GB🚶+(4x8TB👴)      | [Intel HD Graphics 4400]                                                        | 💾     | 🔍(TrueNAS Core) | 🤷    | NAS                                                    |
 
 </details>

@@ -126,6 +126,10 @@
           desktop = true;
         };
 
+        hyperion = helper.makeNixOS {
+          hostname = "hyperion";
+        };
+
         skoll = helper.makeNixOS {
           hostname = "skoll";
           clustered = true;
