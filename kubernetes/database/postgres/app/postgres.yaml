@@ -7,7 +7,7 @@ spec:
   instances: 3
   storage:
     size: 16Gi
-    storageClass: longhorn
+    storageClass: longhorn-single-replica
     pvcTemplate:
       metadata:
         labels:
