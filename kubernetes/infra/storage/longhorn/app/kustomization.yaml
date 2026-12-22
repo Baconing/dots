@@ -10,3 +10,5 @@ resources:
   - snapshot.yaml
   - ssl.yaml
   - trim.yaml
+  - snapshot-backup.yaml
+  - ssl.yaml
