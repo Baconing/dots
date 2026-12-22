@@ -7,4 +7,6 @@ resources:
   - nas.secret.yaml
   - nix.yaml
   - single-replica.yaml
+  - snapshot.yaml
   - ssl.yaml
+  - trim.yaml

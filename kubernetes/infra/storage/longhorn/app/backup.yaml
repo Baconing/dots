@@ -10,4 +10,3 @@ spec:
     - backup
   retain: 7
   concurrency: 1
-  labels: {}
