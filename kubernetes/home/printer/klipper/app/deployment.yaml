@@ -88,6 +88,28 @@ spec:
               readOnly: true
             - mountPath: /dev/serial
               name: serial-devices
+          livenessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  curl -fsS http://localhost:7125/server/info | grep -q '"klippy_state": "ready"'
+            initialDelaySeconds: 60
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 5
+          readinessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  curl -fsS http://localhost:7125/server/info | grep -q '"klippy_state": "ready"'
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
         - name: moonraker
           image: mkuf/moonraker:v0.11.0
           args:
