@@ -88,6 +88,58 @@ spec:
               readOnly: true
             - mountPath: /dev/serial
               name: serial-devices
+          livenessProbe:
+            exec:
+              command:
+                - python3
+                - -c
+                - &klipperProbe |
+                  # Queries the Klipper socket for the printer state.
+                  import socket, json, sys, os
+                  sock_path = "/run/klipper/klipper.sock"
+
+                  if not os.path.exists(sock_path):
+                    print("Socket not found")
+                    sys.exit(1)
+
+                  try:
+                    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+                    s.settimeout(3.0)
+                    s.connect(sock_path)
+                    s.sendall(b'{"id": 1, "method": "info"}\x03')
+
+                    buf = b""
+                    while b"\x03" not in buf:
+                      chunk = s.recv(1024)
+                      if not chunk: break
+                      buf += chunk
+                    res = json.loads(buf.split(b"\x03")[0].decode())
+
+                    state = res.get("result", {}).get("state")
+                    print(f"Klipper state: {state}")
+
+                    if state == "ready":
+                      sys.exit(0)
+                    else:
+                      print(f"Klipper not ready: {res.get('result', {}).get('state_message')}")
+                      sys.exit(1)
+                  except Exception as e:
+                    print(f"Error querying Klipper: {e}")
+                    sys.exit(1)
+            initialDelaySeconds: 60
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 5
+          readinessProbe:
+            exec:
+              command:
+                - python3
+                - -c
+                - *klipperProbe
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
         - name: moonraker
           image: mkuf/moonraker:v0.11.0
           args:
