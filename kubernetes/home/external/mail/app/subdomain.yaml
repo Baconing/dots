@@ -11,4 +11,4 @@ spec:
         value: "false"
     recordType: CNAME
     targets:
-      - jupiter.saturn.ci
+      - direct.saturn.ci
