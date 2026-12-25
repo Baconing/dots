@@ -45,13 +45,18 @@ spec:
             - mountPath: /dev/v4l
               name: video-devices
           livenessProbe:
-            httpGet:
-              path: /
-              port: *httpPort
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - &probe |
+                  curl -fSs http://localhost:8080/state | jq -e '.ok == true and .result.source.online == true' > /dev/null
           readinessProbe:
-            httpGet:
-              path: /
-              port: *httpPort
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - *probe
       volumes:
         - name: video-devices
           hostPath:
