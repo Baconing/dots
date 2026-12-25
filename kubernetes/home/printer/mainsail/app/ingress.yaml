@@ -10,6 +10,7 @@ metadata:
     gethomepage.dev/group: Printer
     gethomepage.dev/icon: mainsail
     traefik.ingress.kubernetes.io/router.tls: "true"
+    traefik.ingress.kubernetes.io/router.priority: "10"
     external-dns.kubernetes.io/enabled: "true"
     external-dns.kubernetes.io/hostname: &host printer.saturn.ci
     external-dns.kubernetes.io/target: direct.saturn.ci
