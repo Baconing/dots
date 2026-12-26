@@ -75,9 +75,9 @@ data:
     max_temp: 300
 
     control: pid
-    pid_Kp: 25.80
-    pid_Ki: 2.50
-    pid_Kd: 66.64
+    pid_Kp: 17.035
+    pid_Ki: 0.939
+    pid_Kd: 77.296
 
     [heater_bed]
     heater_pin: PA2
@@ -87,9 +87,9 @@ data:
     max_temp: 130
 
     control: pid
-    pid_Kp: 198.96
-    pid_Ki: 38.80
-    pid_Kd: 680.25
+    pid_Kp: 71.928
+    pid_Ki: 1.336
+    pid_Kd: 968.327
 
     [fan]
     pin: PA0
