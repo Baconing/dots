@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: *appName
-          image: ghcr.io/mainsail-crew/mainsail:v2.19.0
+          image: ghcr.io/mainsail-crew/mainsail:v2.20.0@sha256:aadc3e85e157f0b8b1e2c48693074f610d40a1bddb745e963d6ae66b93905575
           securityContext:
             allowPrivilegeEscalation: false
           resources:
