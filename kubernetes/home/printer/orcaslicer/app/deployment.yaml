@@ -27,7 +27,7 @@ spec:
                       - "true"
       containers:
         - name: *appName
-          image: ghcr.io/linuxserver/orcaslicer:2.5.4
+          image: ghcr.io/linuxserver/orcaslicer:2.5.5@sha256:b1a592bfb9a52bca6b5d7bbe01ee6c57531f0a5840bed88d967559f67472e159
           resources:
             requests:
               cpu: 500m
