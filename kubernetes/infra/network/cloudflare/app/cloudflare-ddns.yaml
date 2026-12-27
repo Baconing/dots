@@ -24,17 +24,12 @@ spec:
         - name: ddns
           image: timothyjmiller/cloudflare-ddns:2.3.0
           env:
-            - name: CLOUDFLARE_API_TOKEN_FILE
-              value: /run/secret/cloudflare-api/apiToken
+            - name: CLOUDFLARE_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: cloudflare-api-token
+                  key: apiToken
             - name: DOMAINS
               value: direct.saturn.ci
             - name: PROXIED
               value: "false"
-      volumeMounts:
-        - name: api-key
-          readOnly: true
-          mountPath: /run/secret/cloudflare-api/apiToken
-      volumes:
-        - name: api-key
-          secret:
-            secretName: cloudflare-api-token
