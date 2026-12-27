@@ -17,7 +17,7 @@ spec:
       valuesObject:
         image:
           repository: vabene1111/recipes
-          tag: 2.7.9
+          tag: 2.7.12@sha256:03b17d8e70b94ea940df0e2d4ce39eacf25f89e8e1d15faeab44d69db6aea2d4
 
         config:
           secretKey:
