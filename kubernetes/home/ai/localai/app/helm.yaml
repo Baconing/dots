@@ -18,7 +18,7 @@ spec:
         deployment:
           image:
             repository: quay.io/go-skynet/local-ai
-            tag: v4.12.1-gpu-intel
+            tag: v5.3.1-gpu-intel@sha256:68311c49683a3997fd66c127e5e55f1903ebf4f6150af11350ab2bf0d78cc97f
 
           env:
             MODELS_PRELOAD_KEEP_ALIVE: 300
