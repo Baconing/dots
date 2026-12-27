@@ -83,7 +83,11 @@ spec:
             httpGet:
               path: /
               port: *httpPort
+            initialDelaySeconds: 30
+            periodSeconds: 10
           readinessProbe:
             httpGet:
               path: /
               port: *httpPort
+            initialDelaySeconds: 30
+            periodSeconds: 10
