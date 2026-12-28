@@ -49,6 +49,9 @@ spec:
             user bacon
             topic readwrite #
 
+            user hass
+            topic readwrite #
+
         websocketIngress:
           enabled: true
           ingressClassName: traefik
