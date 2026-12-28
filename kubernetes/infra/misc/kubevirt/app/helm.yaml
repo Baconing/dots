@@ -46,7 +46,7 @@ spec:
             smbios:
               manufacturer: saturn.ci
               product: Generic Virtual Machine
-              version: 1.0
+              version: "1.0"
               sku: SAT-GEN-###
 
         monitoring:
