@@ -17,7 +17,7 @@ spec:
       valuesObject:
         image:
           repository: itzg/mc-router
-          tag: 1.58.8
+          tag: 1.58.9@sha256:a1dd66c8cf77b019b8104c15af2bbd63c265557ae3ce0ca72390315ff1e6b228
 
         services:
           minecraft:
