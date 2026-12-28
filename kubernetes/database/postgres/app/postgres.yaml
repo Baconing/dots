@@ -8,8 +8,9 @@ spec:
   storage:
     size: 24Gi
     storageClass: longhorn-single-replica
-    pvcTemplate:
-      metadata:
-        labels:
-          backup.kyverno.io/exclude: "true"
+
+  inheritedMetadata:
+    labels:
+      backup.kyverno.io/exclude: "true"
+
   enableSuperuserAccess: true
