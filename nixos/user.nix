@@ -32,7 +32,7 @@
     packages = [ pkgs.home-manager ];
     hashedPasswordFile = config.sops.secrets.bacon-password.path;
     openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII9/aKgDkCFCmS2icsuwq17qbZSPwdqwTYQ7pZB4I6qr"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL2E21nEiVupLsd9NdD68pS/wvpFqj0t7NlR/UpYxWDp"
     ];
     #shell = pkgs.zsh;
   };
