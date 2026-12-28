@@ -90,6 +90,13 @@
         ];
         warn-dirty = false;
       };
+
+      gc = {
+        automatic = true;
+        dates = "weekly";
+        options = "--delete-older-than 14d";
+      }
+
       # Disable channels
       channel.enable = false;
       # Make flake registry and nix path match flake inputs
