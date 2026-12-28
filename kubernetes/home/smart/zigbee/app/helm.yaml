@@ -1,0 +1,125 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: zigbee2mqtt-helm
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+
+  source:
+    chart: zigbee2mqtt
+    repoURL: https://charts.zigbee2mqtt.io
+    targetRevision: 2.14.4
+    helm:
+      releaseName: zigbee2mqtt
+      valuesObject:
+        image:
+          repository: koenkk/zigbee2mqtt
+          tag: 2.14.4
+        
+        secretsMigratorContainer:
+          repository: koenkk/zigbee2mqtt-secrets-migrator
+          tag: 4.55.1
+
+        zigbee2mqtt:
+          homeassistant:
+            enabled: true
+            discovery_topic: hass
+            status_topic: hass/status
+          permit_join: true
+          timezone: America/Detroit
+          mqtt:
+            server: mqtt://mosquitto.mqtt.svc.cluster.local:1883
+            user: "!secret mqtt-user"
+            password: "!secret mqtt-password"
+            client_id: zigbee2mqtt
+          serial:
+            port: /dev/serial/by-id/usb-SONOFF_SONOFF_Dongle_Lite_MG21_7c3dbcae2622f011b394648fb887153e-if00-port0
+            adapter: ember
+            baudrate: 115200
+            rtscts: false
+          frontend:
+            url: "https://zigbee.saturn.ci"
+
+        configmap:
+          enabled: true
+          devices:
+            '0xffffb40e0608b254':
+              friendly_name: 'Washer'
+              description: 'Washer Vibration Sensor'
+              retain: true
+              disabled: false
+              qos: 1
+              homeassistant: {}
+            '0xffffb40e06088c2e':
+              friendly_name: 'Dryer'
+              description: 'Dryer Vibration Sensor'
+              retain: true
+              disabled: false
+              qos: 1
+              homeassistant: {}
+
+        statefulset:
+          replicas: 1
+          storage:
+            enabled: true
+            storageClassName: longhorn
+            size: 1Gi
+            annotations:
+              recurring-job.longhorn.io/source: enabled
+              recurring-job-group.longhorn.io/backup: enabled
+          secrets:
+            name: zigbee2mqtt
+          nodeSelector:
+            feature.node.kubernetes.io/zigbee: "true"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          volumes:
+            - name: serial-devices
+              hostPath:
+                path: /dev/serial
+                type: Directory
+          volumeMounts:
+            - name: serial-devices
+              mountPath: /dev/serial
+          
+        ingress:
+          enabled: true
+          ingressClassName: traefik
+          annotations:
+            gethomepage.dev/enabled: "true"
+            gethomepage.dev/name: Zigbee2MQTT
+            gethomepage.dev/group: Home
+            gethomepage.dev/icon: zigbee2mqtt
+            traefik.ingress.kubernetes.io/router.tls: "true"
+            external-dns.kubernetes.io/enabled: "true"
+            external-dns.kubernetes.io/hostname: zigbee.saturn.ci
+            external-dns.kubernetes.io/target: direct.saturn.ci
+          hosts:
+            - host: zigbee.saturn.ci
+              paths:
+                - path: /
+                  pathType: Prefix
+          tls:
+            - secretName: zigbee.saturn.ci
+              hosts:
+                - zigbee.saturn.ci
+
+  destination:
+    name: in-cluster
+    namespace: zigbee
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - FailOnSharedResource=true
+    automated:
+      prune: true
+      selfHeal: true

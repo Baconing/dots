@@ -4,3 +4,4 @@ resources:
   - arc-a750.yaml
   - coral-tpu.yaml
   - ender3.yaml
+  - zigbee.yaml
