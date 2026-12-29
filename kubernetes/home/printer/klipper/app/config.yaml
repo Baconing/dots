@@ -77,9 +77,9 @@ data:
     pressure_advance: 0.05
 
     control: pid
-    pid_Kp: 17.035
-    pid_Ki: 0.939
-    pid_Kd: 77.296
+    pid_Kp: 19.405
+    pid_Ki: 1.504
+    pid_Kd: 62.580
 
     [heater_bed]
     heater_pin: PA2
