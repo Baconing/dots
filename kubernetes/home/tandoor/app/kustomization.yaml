@@ -5,3 +5,4 @@ resources:
   - helm.yaml
   - oidc.secret.yaml
   - secret.yaml
+  - ssl.yaml
