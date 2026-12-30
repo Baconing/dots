@@ -154,7 +154,9 @@ spec:
                 - path: /
                   pathType: Prefix
           tls:
-            - hosts: [ tandoor.saturn.ci ]
+            - hosts:
+                - tandoor.saturn.ci
+              secretName: tandoor.saturn.ci
 
   destination:
     name: in-cluster
