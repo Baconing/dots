@@ -28,12 +28,12 @@ spec:
 
           csrfTrustedOrigins: https://tandoor.saturn.ci
 
-          enableSignup: true
+          enableSignup: false
           enableMetrics: true
 
           social:
-            defaultAccess: false
-            defaultGroup: guest
+            defaultAccess: true
+            defaultGroup: user
 
             onlySocialAccounts: true
             emailAuthentication: false
