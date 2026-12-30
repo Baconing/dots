@@ -32,8 +32,8 @@ spec:
           enableMetrics: true
 
           social:
-            defaultAccess: false
-            defaultGroup: guest
+            defaultAccess: true
+            defaultGroup: user
 
             onlySocialAccounts: true
             emailAuthentication: false

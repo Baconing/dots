@@ -329,6 +329,14 @@ spec:
                 resources:
                   - ^/dashboard(/.*)?$
 
+              # One Factor: Family Resources
+              - domain:
+                  # home
+                  - tandoor.saturn.ci
+                policy: one_factor
+                subject:
+                  - group:family
+
               # Bypass: Fully Public Resources
               - domain:
                   # media
@@ -419,6 +427,11 @@ spec:
                   rules:
                     - policy: one_factor
                       subject: group:administrators
+                family:
+                  default_policy: deny
+                  rules:
+                    - policy: one_factor
+                      subject: group:family
 
               clients:
                 - client_name: ArgoCD
@@ -528,13 +541,14 @@ spec:
                   client_id: tandoor
                   client_secret:
                     path: /secrets/oidc/tandoor/client_secret_digest
-                  authorization_policy: admin # todo: see L267
+                  authorization_policy: family # todo: see L267
                   redirect_uris:
                     - https://tandoor.saturn.ci/accounts/oidc/authelia/login/callback/
                   scopes:
                     - openid
                     - profile
                     - email
+                    - groups
                   response_types:
                     - code
                   grant_types:
