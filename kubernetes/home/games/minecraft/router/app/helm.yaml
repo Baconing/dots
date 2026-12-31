@@ -46,7 +46,7 @@ spec:
               enabled: true
             down:
               enabled: true
-              after: 336h # 2 weeks
+              after: 168h # 1 week
 
   destination:
     name: in-cluster
