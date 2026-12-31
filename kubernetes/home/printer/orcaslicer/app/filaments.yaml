@@ -1,0 +1,157 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: orcaslicer-filaments
+  namespace: printer
+data:
+  PLA.json: |
+    {
+      "compatible_printers": [
+        "Ender 3 Pro - 0.4 Nozzle"
+      ],
+      "compatable_prints": [
+        "0.20mm Fast @Ender 3 Pro - 0.4 Nozzle"
+      ],
+      "filament_extruder_variant": [
+        "Direct Drive"
+      ],
+      "filament_flow_ratio": [
+        "0.93",
+        "0.93",
+        "0.93",
+        "0.93",
+        "0.93",
+        "0.93"
+      ],
+      "filament_ironing_flow": [
+        "10%",
+        "nil",
+        "nil",
+        "nil",
+        "nil",
+        "nil"
+      ],
+      "filament_ironing_spacing": [
+        "0.15",
+        "nil",
+        "nil",
+        "nil",
+        "nil",
+        "nil"
+      ],
+      "filament_ironing_speed": [
+        "100",
+        "nil",
+        "nil",
+        "nil",
+        "nil",
+        "nil"
+      ],
+      "filament_max_volumetric_speed": [
+        "22.5",
+        "22.5",
+        "22.5",
+        "22.5",
+        "22.5",
+        "22.5"
+      ],
+      "filament_settings_id": [
+        "PLA"
+      ],
+      "from": "User",
+      "hot_plate_temp": [
+        "45"
+      ],
+      "hot_plate_temp_initial_layer": [
+        "50"
+      ],
+      "inherits": "Generic PLA @System",
+      "name": "Custom PLA",
+      "nozzle_temperature_initial_layer": [
+        "210",
+        "210",
+        "210",
+        "210",
+        "210",
+        "210"
+      ],
+      "pressure_advance": [
+        "0.05",
+        "0.02",
+        "0.02",
+        "0.02",
+        "0.02",
+        "0.02"
+      ],
+      "slow_down_layer_time": [
+        "2"
+      ],
+      "temperature_vitrification": [
+        "60"
+      ],
+      "version": "2.3.2.60"
+    }
+  PLA.info: |
+    sync_info = create
+    user_id = 
+    setting_id = 
+    base_id = OGFSA04
+    updated_time = 1778279542
+
+  PETG.json: |
+    {
+      "compatible_printers": [
+        "Ender 3 Pro - 0.4 Nozzle"
+      ],
+      "compatable_prints": [
+        "0.20mm Fast @Ender 3 Pro - 0.4 Nozzle"
+      ],
+      "enable_pressure_advance": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "filament_extruder_variant": [
+        "Direct Drive Standard"
+      ],
+      "filament_max_volumetric_speed": [
+        "25.8",
+        "18",
+        "21",
+        "10",
+        "15",
+        "15"
+      ],
+      "filament_retraction_length": [
+        "0.5",
+        "nil",
+        "nil",
+        "nil",
+        "nil",
+        "nil"
+      ],
+      "filament_settings_id": [
+        "PETG"
+      ],
+      "from": "User",
+      "inherits": "Generic PETG @System",
+      "name": "Custom PETG",
+      "pressure_advance": [
+        "0.025",
+        "0.02",
+        "0.02",
+        "0.02",
+        "0.02",
+        "0.02"
+      ],
+      "version": "2.4.0.36"
+    }
+  PETG.info: |
+    sync_info = update
+    user_id = 
+    setting_id = 
+    base_id = YiQZfhL6hH0giSHL
+    updated_time = 0
