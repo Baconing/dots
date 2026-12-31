@@ -15,4 +15,10 @@
   ];
 
   homelab.services.kubernetes.netDev = "eno1";
+
+  boot.kernelModules = [
+    "coretemp"
+    "it87"
+    "jc42"
+  ];
 }
