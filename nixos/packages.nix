@@ -19,6 +19,7 @@
       bzip2
       lz4
       zstd
+      lm_sensors
     ];
 
     variables = {
