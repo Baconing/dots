@@ -17,7 +17,7 @@ spec:
       valuesObject:
         image:
           repository: itzg/minecraft-server
-          tag: 2026.10.1-java21-jdk
+          tag: 2026.12.2-java21-jdk@sha256:c41d92af4702f1a0b44c3d24159f42490a8476fed7e175816fbe4b384f444a29
           pullPolicy: IfNotPresent
 
         resources:
