@@ -22,7 +22,7 @@ spec:
       valuesObject:
         image:
           repository: ghcr.io/justarchinet/archisteamfarm
-          tag: 6.3.11.7
+          tag: 7.0.2.1@sha256:f609a1276069254975c279d76f4c55e8de3df29735455ee25b089d143b3bf3c0
 
         persistence:
           data:
