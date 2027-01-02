@@ -18,7 +18,7 @@ spec:
         image:
           registry: chrislusf
           repository: seaweedfs-operator
-          tag: 1.0.43
+          tag: 1.0.52@sha256:ee1bbb67f528197e6a61f478e759a310c30e0d80b05b09254c08de8e9d060900
 
         grafanaDashboard:
           enabled: true
