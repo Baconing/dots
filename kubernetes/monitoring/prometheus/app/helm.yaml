@@ -105,7 +105,7 @@ spec:
             image:
               registry: quay.io
               repository: prometheus/prometheus
-              tag: v3.15.1
+              tag: v3.17.0@sha256:6f3b8b7ead4fb2d146b89503b5d244ee51dfa58316badee0fabbbca78c141438
             replicas: 3
             shards: 1
             retention: 0
