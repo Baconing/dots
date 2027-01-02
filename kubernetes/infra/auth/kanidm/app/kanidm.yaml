@@ -1,0 +1,34 @@
+apiVersion: kaniop.rs/v1beta1
+kind: Kanidm
+metadata:
+  name: kanidm
+  namespace: auth
+spec:
+  domain: idm.saturn.ci
+
+  replicaGroups:
+    - name: primary
+      replicas: 1
+      role: write_replica
+      primaryNode: true
+
+      # TODO?
+      # services:
+      #   annotationsTemplate:
+      #     external-dns.alpha.kubernetes.io/enabled: 'true'
+      #     external-dns.alpha.kubernetes.io/hostname: idm.saturn.ci
+      
+      # resources: {} # TODO
+
+      image: kanidm/server:1.12.1
+      disableUpgradeChecks: false
+
+      oauth2ClientNamespaceSelector: {}
+      groupNamespaceSelector: {}
+      personNamespaceSelector: {}
+      serviceAccountNamespaceSelector: {}
+      radiusServerNamespaceSelector: {}
+
+      storage:
+        volumeClaimTemplate:
+          

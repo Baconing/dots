@@ -1,0 +1,85 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kanidm-helm
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+
+  source:
+    chart: kaniop
+    repoURL: oci://ghcr.io/pando85/helm-charts/kaniop
+    targetRevision: 0.22.1
+    helm:
+      releaseName: kaniop
+      valuesObject:
+        # replicas: 1 # TODO
+
+        image:
+          repository: ghcr.io/pando85/kaniop
+          tag: 0.22.1
+        
+        dataMoverImage:
+          repository: ghcr.io/pando85/kaniop-data-mover
+          tag: 0.22.1
+
+        leaderElection:
+          enabled: true
+        
+        resources: {} # TODO
+
+        # TODO
+        # metrics:
+        #   enabled: true
+
+        #   serviceMonitor:
+        #     enabled: true
+
+        #   prometheusRules:
+        #     enabled: true
+          
+        #   dashboards:
+        #     enabled: true
+
+        webhook:
+          enabled: true
+          patch:
+            enabled: true
+
+            image:
+              repository: registry.k8s.io/ingress-nginx/kube-webhook-certgen
+              tag: v1.6.9
+              pullPolicy: IfNotPresent
+            
+            resources: {} # TODO
+
+          # certManager: # TODO?
+
+          image:
+            repository: ghcr.io/pando85/kaniop-webhook
+            tag: 0.22.1
+
+          # resources: {} # TODO
+
+          # replicas: 1 # TODO
+        
+        crdApply:
+          enabled: true
+          # resources: {} # TODO
+            
+
+  destination:
+    name: in-cluster
+    namespace: auth
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - FailOnSharedResource=true
+    automated:
+      prune: true
+      selfHeal: true
+
+  
