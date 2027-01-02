@@ -44,7 +44,7 @@ spec:
                   key: db.password
       containers:
         - name: *appName
-          image: dwot/isley:2.5.3
+          image: dwot/isley:2.9.0@sha256:6bb30d81d297ebc8f6afa44bcf59aebb1edce206e818e79c1848e99717e9636c
           resources:
             requests:
               cpu: 50m
