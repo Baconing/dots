@@ -26,7 +26,7 @@ spec:
         image:
           registry: docker.io
           repository: dpage/pgadmin4
-          tag: 9.18
+          tag: 9.20@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077
 
         # serverDefinitions:
         #   enabled: true
