@@ -42,7 +42,7 @@ spec:
                   key: password
       containers:
         - name: termix
-          image: ghcr.io/termix-ssh/termix:26.11.0-full
+          image: ghcr.io/termix-ssh/termix:26.12.2-full@sha256:f0e3c5fd66d1beac9465bf4d615c787680439133de43cb261f0a0d94c7b24518
           ports:
             - containerPort: 8080
               name: http
