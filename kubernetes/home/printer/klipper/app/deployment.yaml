@@ -58,7 +58,7 @@ spec:
               name: klipper-data
       containers:
         - name: klipper
-          image: mkuf/klipper:v0.13.0
+          image: mkuf/klipper:v0.14.0@sha256:20df5fecaf12512ea6468f25a3300b7532bb71a00b0628dd22f9d18536afd856
           args:
             - -a
             - /run/klipper/klipper.sock
