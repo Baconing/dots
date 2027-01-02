@@ -17,6 +17,7 @@ spec:
     spec:
       nodeSelector:
         "feature.node.kubernetes.io/ender3": "true"
+      serviceAccountName: klipper
       shareProcessNamespace: true
       securityContext:
         fsGroup: 1000
@@ -88,58 +89,6 @@ spec:
               readOnly: true
             - mountPath: /dev/serial
               name: serial-devices
-          livenessProbe:
-            exec:
-              command:
-                - python3
-                - -c
-                - &klipperProbe |
-                  # Queries the Klipper socket for the printer state.
-                  import socket, json, sys, os
-                  sock_path = "/run/klipper/klipper.sock"
-
-                  if not os.path.exists(sock_path):
-                    print("Socket not found")
-                    sys.exit(1)
-
-                  try:
-                    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-                    s.settimeout(3.0)
-                    s.connect(sock_path)
-                    s.sendall(b'{"id": 1, "method": "info"}\x03')
-
-                    buf = b""
-                    while b"\x03" not in buf:
-                      chunk = s.recv(1024)
-                      if not chunk: break
-                      buf += chunk
-                    res = json.loads(buf.split(b"\x03")[0].decode())
-
-                    state = res.get("result", {}).get("state")
-                    print(f"Klipper state: {state}")
-
-                    if state == "ready":
-                      sys.exit(0)
-                    else:
-                      print(f"Klipper not ready: {res.get('result', {}).get('state_message')}")
-                      sys.exit(1)
-                  except Exception as e:
-                    print(f"Error querying Klipper: {e}")
-                    sys.exit(1)
-            initialDelaySeconds: 60
-            periodSeconds: 15
-            timeoutSeconds: 5
-            failureThreshold: 5
-          readinessProbe:
-            exec:
-              command:
-                - python3
-                - -c
-                - *klipperProbe
-            initialDelaySeconds: 60
-            periodSeconds: 10
-            timeoutSeconds: 5
-            failureThreshold: 3
         - name: moonraker
           image: mkuf/moonraker:v0.11.0
           args:
@@ -178,6 +127,93 @@ spec:
             httpGet:
               path: /
               port: *httpPort
+        - name: watchdog
+          image: python:3.12.0-alpine
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+          resources:
+            requests:
+              cpu: 5m
+              memory: 16Mi
+            limits:
+              cpu: 50m
+              memory: 32Mi
+          volumeMounts:
+            - mountPath: /run/klipper
+              name: klipper-socket
+              readOnly: true
+          command:
+            - python3
+            - -c
+            - |
+              import os, sys, time, json, socket, ssl, urllib.request
+
+              SOCK_PATH = "/run/klipper/klipper.sock"
+              CHECK_INTERVAL_SEC = 15
+              MAX_FAILURES = 4 # 4 * 15s = 60s
+              INITIAL_DELAY_SEC = 60
+
+              def is_klipper_ready():
+                if not os.path.exists(SOCK_PATH):
+                  return False, "Socket not found"
+                try:
+                  s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+                  s.settimeout(3.0)
+                  s.connect(SOCK_PATH)
+                  s.sendall(b'{"id": 1, "method": "info"}\x03')
+                  buf = b""
+                  while b"\x03" not in buf:
+                    chunk = s.recv(1024)
+                    if not chunk:
+                      break
+                    buf += chunk
+                  s.close()
+                  res = json.loads(buf.split(b"\x03")[0].decode())
+                  state = res.get("result", {}).get("state")
+                  return state == "ready", f"state={state}"
+                except Exception as e:
+                  return False, str(e)
+
+              def delete():
+                pod = os.environ["POD_NAME"]
+                ns = os.environ["POD_NAMESPACE"]
+                token = open("/var/run/secrets/kubernetes.io/serviceaccount/token").read().strip()
+                ca = "/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"
+                url = f"https://kubernetes.default.svc/api/v1/namespaces/{ns}/pods/{pod}"
+                req = urllib.request.Request(
+                    url,
+                    method="DELETE",
+                    headers={"Authorization": f"Bearer {token}"}
+                )
+                ctx = ssl.create_default_context(cafile=ca)
+                with urllib.request.urlopen(req, context=ctx, timeout=10) as resp:
+                  print(f"Deleted pod {ns}/{pod}: HTTP {resp.status}", flush=True)
+
+              print(f"Watchdog starting, waiting {INITIAL_DELAY_SEC}s...", flush=True)
+              time.sleep(INITIAL_DELAY_SEC)
+
+              failures = 0
+              while True:
+                ok, reason = is_klipper_ready()
+                if ok:
+                  if failures > 0:
+                    print(f"Klipper recovered: {reason}.", flush=True)
+                  failures = 0
+                else:
+                  failures += 1
+                  print(f"Klipper failed ({failures}/{MAX_FAILURES}): {reason}", flush=True)
+                  if failures >= MAX_FAILURES:
+                    print("Klipper failed, deleting pod...", flush=True)
+                    delete()
+                    time.sleep(30)
+                time.sleep(CHECK_INTERVAL_SEC)
       volumes:
         - name: klipper-socket
           emptyDir:
