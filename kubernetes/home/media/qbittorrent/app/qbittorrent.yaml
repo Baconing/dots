@@ -26,7 +26,7 @@ spec:
             limits:
               cpu: 500m
               memory: 2Gi
-          image: linuxserver/qbittorrent:5.3.2@sha256:9bcd82a33cb07a1e22b132f3cc68bb3ac999442da8bed17728d5cf1f4b3eb5af
+          image: linuxserver/qbittorrent:20.04.1@sha256:fc98c8af048936d0070dc5e5992feab08664f8a61a860d91be02f782f8721485
           env:
             - name: PUID
               value: "1000"
